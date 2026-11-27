@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum WorkStatus {
   Proposed
   Ready
@@ -10,7 +11,7 @@ pub(all) enum WorkStatus {
   Failed
   Cancelled
   Superseded
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn WorkStatus::id(self : WorkStatus) -> String {
@@ -37,6 +38,7 @@ pub fn WorkStatus::is_terminal(self : WorkStatus) -> Bool {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct ArtifactRef {
   artifact_id : String
   producer : String
@@ -44,7 +46,7 @@ pub(all) struct ArtifactRef {
   uri : String
   authority : String
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn ArtifactRef::quality_issues(self : ArtifactRef) -> Array[String] {
@@ -68,6 +70,7 @@ pub fn ArtifactRef::quality_issues(self : ArtifactRef) -> Array[String] {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct WorkItem {
   work_item_id : String
   declaration_id : String
@@ -79,16 +82,17 @@ pub(all) struct WorkItem {
   requested_authority : AuthorityClass
   attempt_count : Int32
   blocker : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct WorkGraph {
   graph_id : String
   book_id : String
   declaration_revision : String
   items : Array[WorkItem]
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 fn WorkGraph::item_ids(self : WorkGraph) -> Array[String] {

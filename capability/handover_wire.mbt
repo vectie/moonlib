@@ -1,12 +1,13 @@
 ///|
 /// Export classification is descriptive, not an authority grant. Secret bytes
 /// are never valid members of a portable handover bundle.
+#derive(Debug, Eq)
 pub(all) enum ExportClassificationV1 {
   Public
   Internal
   Confidential
   Secret
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn ExportClassificationV1::id(self : ExportClassificationV1) -> String {
@@ -34,6 +35,7 @@ fn export_classification_v1_from_id(
 ///|
 /// One content-addressed artifact in a portable handover. The record contains
 /// identity and provenance, never the artifact bytes or a credential.
+#derive(Debug, Eq)
 pub struct HandoverBundleEntryV1 {
   artifact : ContentAddressedEvidenceRefV1
   contract : ContractRefV1
@@ -42,7 +44,7 @@ pub struct HandoverBundleEntryV1 {
   provenance_digest : DigestRefV1
   untrusted_document : Bool
   executable_content : Bool
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn handover_bundle_entry_v1(
@@ -108,6 +110,7 @@ pub fn HandoverBundleEntryV1::executable_content(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct HandoverBundleEntryWireV1 {
   artifact_ref : String
   artifact_digest : String
@@ -117,7 +120,7 @@ priv struct HandoverBundleEntryWireV1 {
   provenance_digest : String
   untrusted_document : Bool
   executable_content : Bool
-} derive(ToJson, FromJson)
+}
 
 ///|
 fn handover_bundle_entry_wire_v1(
@@ -155,6 +158,7 @@ fn decode_handover_bundle_entry_v1(
 }
 
 ///|
+#derive(ToJson)
 priv struct HandoverBundlePayloadWireV1 {
   contract_id : String
   bundle_id : String
@@ -163,9 +167,10 @@ priv struct HandoverBundlePayloadWireV1 {
   entries : Array[HandoverBundleEntryWireV1]
   excluded_secret_refs : Array[String]
   created_at : String
-} derive(ToJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct HandoverBundleWireV1 {
   contract_id : String
   bundle_id : String
@@ -175,11 +180,12 @@ priv struct HandoverBundleWireV1 {
   excluded_secret_refs : Array[String]
   created_at : String
   content_digest : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 /// Immutable, content-addressed portable bundle manifest. Repeated construction
 /// from the same normalized fields produces the same digest.
+#derive(Debug, Eq)
 pub struct HandoverBundleV1 {
   bundle_id : String
   workspace : WorkspaceRefV1
@@ -188,7 +194,7 @@ pub struct HandoverBundleV1 {
   excluded_secret_refs : ReadOnlyArray[String]
   created_at : String
   content_digest : DigestRefV1
-} derive(Debug, Eq)
+}
 
 ///|
 fn handover_bundle_payload_wire_v1(

@@ -16,6 +16,7 @@ pub fn deactivation_projection(@pack.MoonPackManifest) -> HostDeactivationProjec
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct HostActivationProjection {
   contract : String
   pack_id : String
@@ -29,13 +30,14 @@ pub(all) struct HostActivationProjection {
   app_runtime_identity : @pack.AppRuntimeIdentity?
   provider_ports : Array[@pack.ContractRef]
   policies : Array[@pack.ContractRef]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn HostActivationProjection::equal(Self, Self) -> Bool
-pub fn HostActivationProjection::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn HostActivationProjection::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn HostActivationProjection::not_equal(Self, Self) -> Bool
-pub fn HostActivationProjection::to_json(Self) -> Json
+pub fn HostActivationProjection::to_json(Self) -> @json.Json
 pub fn HostActivationProjection::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct HostDeactivationProjection {
   contract : String
   pack_id : String
@@ -43,11 +45,11 @@ pub(all) struct HostDeactivationProjection {
   schedule_ids : Array[String]
   app_entrypoint_ids : Array[String]
   preserve_namespaces : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn HostDeactivationProjection::equal(Self, Self) -> Bool
-pub fn HostDeactivationProjection::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn HostDeactivationProjection::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn HostDeactivationProjection::not_equal(Self, Self) -> Bool
-pub fn HostDeactivationProjection::to_json(Self) -> Json
+pub fn HostDeactivationProjection::to_json(Self) -> @json.Json
 pub fn HostDeactivationProjection::to_repr(Self) -> @debug.Repr
 
 // Type aliases

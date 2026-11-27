@@ -14,14 +14,16 @@ pub fn capability_catalog_contract_v1() -> String {
 }
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct AdapterOperationDeclarationV1 {
   operation_id : String
   claim_ceiling : String
   supports_cancel : Bool
   supports_reconcile : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct AdapterDeclarationV1 {
   contract_id : String
   adapter_id : String
@@ -30,7 +32,7 @@ pub(all) struct AdapterDeclarationV1 {
   pack_version : String
   protocol : String
   operations : Array[AdapterOperationDeclarationV1]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn AdapterDeclarationV1::conformance_issues(
@@ -112,6 +114,7 @@ pub fn encode_adapter_declaration_v1(
 /// Expiring health evidence exchanged by product-owned adapters. The DTO
 /// records timestamps and evidence identity; it deliberately does not decide
 /// whether the attestation is currently usable.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct AdapterHealthV1 {
   contract_id : String
   adapter_id : String
@@ -125,7 +128,7 @@ pub(all) struct AdapterHealthV1 {
   operation_refs : Array[String]
   evidence_ref : String
   evidence_digest : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn AdapterHealthV1::evidence(
@@ -227,15 +230,17 @@ pub fn encode_adapter_health_v1(
 }
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CatalogProductProjectionV1 {
   product_id : String
   pack_id : String
   pack_version : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 /// One operation projected by a capability catalog. Claim and authority values
 /// remain opaque strings: this package does not rank or authorize either.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CatalogOperationProjectionV1 {
   operation_ref : String
   product_id : String
@@ -256,17 +261,19 @@ pub(all) struct CatalogOperationProjectionV1 {
   health_valid_until : String
   health_evidence_ref : String
   health_evidence_digest : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CatalogIssueProjectionV1 {
   code : String
   subject : String
   detail : String
   suggestions : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CapabilityCatalogProjectionV1 {
   contract_id : String
   catalog_id : String
@@ -275,7 +282,7 @@ pub(all) struct CapabilityCatalogProjectionV1 {
   products : Array[CatalogProductProjectionV1]
   operations : Array[CatalogOperationProjectionV1]
   issues : Array[CatalogIssueProjectionV1]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn CatalogOperationProjectionV1::health_evidence(

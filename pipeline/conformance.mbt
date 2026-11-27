@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum ClaimClass {
   Observation
   ResearchEvidence
@@ -12,7 +13,7 @@ pub(all) enum ClaimClass {
   EngineeringUnitQualified
   PhysicalReadiness
   PhysicalEffectClaim
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn ClaimClass::id(self : ClaimClass) -> String {
@@ -75,6 +76,7 @@ pub fn ClaimClass::allows(self : ClaimClass, requested : ClaimClass) -> Bool {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct ProductBoundary {
   product_id : String
   owner : String
@@ -84,7 +86,7 @@ pub(all) struct ProductBoundary {
   output_contracts : Array[String]
   claim_ceiling : ClaimClass
   prohibited_claims : Array[ClaimClass]
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn ProductBoundary::quality_issues(self : ProductBoundary) -> Array[String] {
@@ -111,15 +113,17 @@ pub fn ProductBoundary::quality_issues(self : ProductBoundary) -> Array[String] 
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct CriterionOwnership {
   criterion_id : String
   owner_product_id : String
   required_claim : ClaimClass
   negative_path_required : Bool
   evidence_refs : Array[String]
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct ConformanceSubject {
   subject_id : String
   product_id : String
@@ -135,17 +139,19 @@ pub(all) struct ConformanceSubject {
   acceptance_review_ref : String
   workspace_root : String
   artifact_paths : Array[String]
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct ConformanceFinding {
   code : String
   path : String
   message : String
   severity : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct ConstitutionConformanceReport {
   contract_id : String
   report_id : String
@@ -154,7 +160,7 @@ pub(all) struct ConstitutionConformanceReport {
   accepted : Bool
   findings : Array[ConformanceFinding]
   checked_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 fn conformance_finding(

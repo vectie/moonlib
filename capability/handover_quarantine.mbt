@@ -1,10 +1,11 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum QuarantineStatusV1 {
   NotRequired
   Pending
   Cleared
   Rejected
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn QuarantineStatusV1::id(self : QuarantineStatusV1) -> String {
@@ -30,11 +31,12 @@ fn quarantine_status_v1_from_id(
 }
 
 ///|
+#derive(Debug, Eq)
 pub struct QuarantineMetadataV1 {
   status : QuarantineStatusV1
   evidence_refs : ReadOnlyArray[ContentAddressedEvidenceRefV1]
   reason : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn quarantine_metadata_v1(
@@ -66,11 +68,12 @@ pub fn QuarantineMetadataV1::evidence_refs(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct QuarantineMetadataWireV1 {
   status : String
   evidence_refs : Array[Json]
   reason : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_quarantine_metadata_v1(metadata : QuarantineMetadataV1) -> Json {

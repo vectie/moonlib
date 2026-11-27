@@ -4,6 +4,7 @@ pub fn contract_family() -> String {
 }
 
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum ContractKind {
   Identity
   Authority
@@ -31,7 +32,7 @@ pub(all) enum ContractKind {
   BrowserActionReceiptContract
   SpatialArtifact
   RepresentationTransformContract
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn ContractKind::id(self : ContractKind) -> String {

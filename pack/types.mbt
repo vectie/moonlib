@@ -1,11 +1,13 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum PackKind {
   DomainPack
   RuntimeExtension
   AppToolBundle
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum AuthorityClass {
   Observe
   CognitiveMaintenance
@@ -13,16 +15,18 @@ pub(all) enum AuthorityClass {
   WorkspaceMutation
   ExternalEffect
   PhysicalEffect
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ContractRef {
   id : String
   version : String
   path : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ToolDeclaration {
   id : String
   owner_product : String
@@ -32,31 +36,35 @@ pub(all) struct ToolDeclaration {
   idempotent : Bool
   evidence_outputs : Array[String]
   review_required : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ScheduleDeclaration {
   id : String
   cadence : String
   timezone : String
   workflow_id : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct AppEntrypoint {
   id : String
   path : String
   audience : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 /// An app route that returns the runtime identity for the active pack.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct AppRuntimeIdentity {
   contract : String
   path : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MoonPackManifest {
   id : String
   version : String
@@ -77,19 +85,21 @@ pub(all) struct MoonPackManifest {
   migrations : Array[ContractRef]
   evaluations : Array[ContractRef]
   uninstall_contract : ContractRef?
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ValidationIssue {
   path : String
   message : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ValidationReport {
   ok : Bool
   issues : Array[ValidationIssue]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn contract_ref(

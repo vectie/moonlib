@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "vectie/moonlib/conversation"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 pub fn approval_decisions() -> Array[String]
 
@@ -16,13 +20,13 @@ pub fn cancellation_rule() -> String
 
 pub fn contract_id() -> String
 
-pub fn contract_json(product_id~ : String, protocol~ : String, durable_owner~ : String, runtime_owner~ : String, ui_owner~ : String) -> Json
+pub fn contract_json(product_id~ : String, protocol~ : String, durable_owner~ : String, runtime_owner~ : String, ui_owner~ : String) -> @json.Json
 
 pub fn contract_kind() -> String
 
 pub fn control_contract_id() -> String
 
-pub fn control_contract_json() -> Json
+pub fn control_contract_json() -> @json.Json
 
 pub fn control_kinds() -> Array[String]
 
@@ -46,11 +50,11 @@ pub fn identity_fields() -> Array[String]
 
 pub fn journal_contract_id() -> String
 
-pub fn journal_contract_json() -> Json
+pub fn journal_contract_json() -> @json.Json
 
-pub fn journal_record(session_id~ : String, sequence~ : Int, record_id~ : String, record_kind~ : String, command_id~ : String, client_turn_id~ : String, recorded_at~ : Json, payload~ : Json) -> Json
+pub fn journal_record(session_id~ : String, sequence~ : Int32, record_id~ : String, record_kind~ : String, command_id~ : String, client_turn_id~ : String, recorded_at~ : @json.Json, payload~ : @json.Json) -> @json.Json
 
-pub fn journal_record_issues(Json) -> Array[String]
+pub fn journal_record_issues(@json.Json) -> Array[String]
 
 pub fn journal_record_kind() -> String
 
@@ -72,15 +76,15 @@ pub fn turn_required_fields() -> Array[String]
 
 pub fn watch_contract_id() -> String
 
-pub fn watch_contract_json() -> Json
+pub fn watch_contract_json() -> @json.Json
 
 pub fn watch_kind() -> String
 
 pub fn watch_required_fields() -> Array[String]
 
-pub fn watch_response(session_id~ : String, revision~ : Int, next_sequence~ : Int, changed~ : Bool, heartbeat~ : Bool, terminal~ : Bool, retry_after_ms~ : Int, snapshot~ : Json) -> Json
+pub fn watch_response(session_id~ : String, revision~ : Int32, next_sequence~ : Int32, changed~ : Bool, heartbeat~ : Bool, terminal~ : Bool, retry_after_ms~ : Int32, snapshot~ : @json.Json) -> @json.Json
 
-pub fn watch_retry_after_ms_value(Int) -> Int
+pub fn watch_retry_after_ms_value(Int32) -> Int32
 
 pub fn work_required_fields() -> Array[String]
 

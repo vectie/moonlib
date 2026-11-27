@@ -3,11 +3,12 @@
 ///
 /// Disclosure changes presentation only. It never changes authority, evidence,
 /// or the canonical state of a run.
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum DisclosureLevel {
   User
   Operator
   Developer
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn DisclosureLevel::id(self : DisclosureLevel) -> String {
@@ -30,6 +31,7 @@ pub fn disclosure_level_from_id(id : String) -> DisclosureLevel raise {
 
 ///|
 /// A browser operation is typed before MoonGate evaluates its authority.
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum BrowserOperation {
   RenderLocal
   InspectPage
@@ -40,7 +42,7 @@ pub(all) enum BrowserOperation {
   DownloadExternal
   SubmitExternal
   ControlPhysicalDevice
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn BrowserOperation::id(self : BrowserOperation) -> String {
@@ -88,11 +90,12 @@ pub fn browser_operation_from_id(id : String) -> BrowserOperation raise {
 }
 
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum BrowserActor {
   HumanUser
   Agent
   Replay
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn BrowserActor::id(self : BrowserActor) -> String {
@@ -104,6 +107,7 @@ pub fn BrowserActor::id(self : BrowserActor) -> String {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct BrowserSessionScope {
   contract_id : String
   session_id : String
@@ -122,7 +126,7 @@ pub(all) struct BrowserSessionScope {
   storage_lifetime : String
   capability_digest : String
   expires_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 fn embodied_relative_path_is_safe(path : String) -> Bool {
@@ -211,6 +215,7 @@ pub fn BrowserSessionScope::quality_issues(
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct BrowserActionReceipt {
   contract_id : String
   receipt_id : String
@@ -229,7 +234,7 @@ pub(all) struct BrowserActionReceipt {
   observations : Array[String]
   evidence_refs : Array[String]
   completed_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn BrowserActionReceipt::quality_issues(
@@ -280,6 +285,7 @@ pub fn BrowserActionReceipt::quality_issues(
 
 ///|
 /// The declared purpose of one spatial artifact representation.
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum RepresentationClass {
   ReferenceBundle
   SpatialIntent
@@ -289,7 +295,7 @@ pub(all) enum RepresentationClass {
   SimulationModel
   ManufacturingCandidate
   FabricationJob
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn RepresentationClass::id(self : RepresentationClass) -> String {
@@ -331,6 +337,7 @@ pub fn RepresentationClass::is_engineering_input(
 }
 
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum SpatialLineageRelation {
   InterpretedFrom
   ModeledFrom
@@ -345,7 +352,7 @@ pub(all) enum SpatialLineageRelation {
   SupersededBy
   PlacedAs
   SimulatedAs
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn SpatialLineageRelation::id(self : SpatialLineageRelation) -> String {
@@ -407,6 +414,7 @@ pub fn representation_transition_issues(
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct SpatialArtifactManifest {
   contract_id : String
   artifact_id : String
@@ -431,7 +439,7 @@ pub(all) struct SpatialArtifactManifest {
   forbidden_consumers : Array[String]
   claim_ceiling : ClaimClass
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn SpatialArtifactManifest::quality_issues(
@@ -492,6 +500,7 @@ pub fn SpatialArtifactManifest::quality_issues(
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct RepresentationTransform {
   contract_id : String
   transform_id : String
@@ -510,7 +519,7 @@ pub(all) struct RepresentationTransform {
   declared_losses : Array[String]
   validation_refs : Array[String]
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn RepresentationTransform::quality_issues(

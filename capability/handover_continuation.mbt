@@ -1,12 +1,13 @@
 ///|
 /// Bounded ceilings travel with continuation context. Missing dimensions are
 /// unsupported rather than unlimited; at least one explicit ceiling is needed.
+#derive(Debug, Eq)
 pub struct HandoverBudgetCeilingsV1 {
   max_cost_micro_usd : Int64?
   max_runtime_ms : Int64?
   max_tokens : Int64?
   max_artifacts : Int32?
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn handover_budget_ceilings_v1(
@@ -59,12 +60,13 @@ pub fn HandoverBudgetCeilingsV1::max_artifacts(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct HandoverBudgetCeilingsWireV1 {
   max_cost_micro_usd : Int64?
   max_runtime_ms : Int64?
   max_tokens : Int64?
   max_artifacts : Int32?
-} derive(ToJson, FromJson)
+}
 
 ///|
 fn encode_handover_budget_ceilings_v1(
@@ -95,10 +97,11 @@ fn decode_handover_budget_ceilings_v1(
 
 ///|
 /// Reference to the prior immutable envelope in a continuation chain.
+#derive(Debug, Eq)
 pub struct PreviousHandoverRefV1 {
   handover_id : String
   envelope_digest : DigestRefV1
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn previous_handover_ref_v1(
@@ -126,10 +129,11 @@ pub fn PreviousHandoverRefV1::envelope_digest(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct PreviousHandoverWireV1 {
   handover_id : String
   envelope_digest : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 fn encode_previous_handover_ref_v1(reference : PreviousHandoverRefV1) -> Json {
@@ -152,6 +156,7 @@ fn decode_previous_handover_ref_v1(
 ///|
 /// Explicit restart context. It is data, never an authority grant. Consumers
 /// must use the named checkpoint and may not infer a broader continuation.
+#derive(Debug, Eq)
 pub struct HandoverContinuationContextV1 {
   purpose : String
   run_ref : String
@@ -162,7 +167,7 @@ pub struct HandoverContinuationContextV1 {
   budget_ceilings : HandoverBudgetCeilingsV1?
   compatibility_requirements : ReadOnlyArray[ContractRefV1]
   previous_handover : PreviousHandoverRefV1?
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn handover_continuation_context_v1(
@@ -273,6 +278,7 @@ pub fn HandoverContinuationContextV1::previous_handover(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct HandoverContinuationContextWireV1 {
   purpose : String
   run_ref : String
@@ -284,7 +290,7 @@ priv struct HandoverContinuationContextWireV1 {
   budget_ceilings : Json?
   compatibility_requirements : Array[Json]
   previous_handover : Json?
-} derive(ToJson, FromJson)
+}
 
 ///|
 fn encode_handover_continuation_context_v1(

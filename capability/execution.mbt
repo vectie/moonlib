@@ -2,6 +2,7 @@
 /// Wire-compatible MoonFlow adapter request. Inputs, claims, authority, and
 /// acceptance criteria are opaque data here; their interpretation belongs to
 /// the orchestrator, host, and product adapter.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct AdapterRequestWireV1 {
   request_id : String
   run_id : String
@@ -21,11 +22,12 @@ pub(all) struct AdapterRequestWireV1 {
   input_artifacts : Array[String]
   timeout_ms : Int32
   created_at : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 /// Wire-compatible MoonFlow adapter result. Status-specific retry and terminal
 /// behavior is intentionally not defined by MoonLib.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct AdapterResultV1 {
   result_id : String
   request_id : String
@@ -39,11 +41,12 @@ pub(all) struct AdapterResultV1 {
   error_kind : String
   compensable : Bool
   recorded_at : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 /// Product-owned durable reconciliation receipt. `decision` and
 /// `retry_allowed` are recorded outputs, never computed by this package.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct AdapterReconcileReceiptV1 {
   contract_id : String
   adapter_id : String
@@ -55,7 +58,7 @@ pub(all) struct AdapterReconcileReceiptV1 {
   result : AdapterResultV1
   message : String
   recorded_at : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn AdapterRequestWireV1::conformance_issues(

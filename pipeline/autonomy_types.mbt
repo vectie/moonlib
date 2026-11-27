@@ -1,11 +1,12 @@
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct AutonomyBudget {
   model_tokens : Int32
   tool_calls : Int32
   storage_bytes : Int32
   attempts : Int32
   concurrency : Int32
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn AutonomyBudget::quality_issues(self : AutonomyBudget) -> Array[String] {
@@ -27,13 +28,14 @@ pub fn AutonomyBudget::quality_issues(self : AutonomyBudget) -> Array[String] {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct AutonomyBudgetUsage {
   model_tokens : Int32
   tool_calls : Int32
   storage_bytes : Int32
   attempts : Int32
   concurrency : Int32
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn AutonomyBudgetUsage::quality_issues(
@@ -57,13 +59,14 @@ pub fn AutonomyBudgetUsage::quality_issues(
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct AutonomyGrant {
   product_id : String
   operations : Array[String]
   authority_ceiling : AuthorityClass
   claim_ceiling : ClaimClass
   artifact_prefixes : Array[String]
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn AutonomyGrant::quality_issues(self : AutonomyGrant) -> Array[String] {
@@ -92,6 +95,7 @@ pub fn AutonomyGrant::quality_issues(self : AutonomyGrant) -> Array[String] {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct AutonomyEnvelope {
   contract_id : String
   envelope_id : String
@@ -107,7 +111,7 @@ pub(all) struct AutonomyEnvelope {
   recorded_at : String
   expires_at : String
   revoked : Bool
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn AutonomyEnvelope::quality_issues(
@@ -179,6 +183,7 @@ pub fn AutonomyEnvelope::quality_issues(
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct AutonomyEventRequest {
   contract_id : String
   event_id : String
@@ -191,18 +196,20 @@ pub(all) struct AutonomyEventRequest {
   external_destination : String
   budget_request : AutonomyBudgetUsage
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct AutonomyBudgetBalance {
   model_tokens : Int32
   tool_calls : Int32
   storage_bytes : Int32
   attempts : Int32
   concurrency : Int32
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct AutonomyDecision {
   contract_id : String
   decision_id : String
@@ -212,7 +219,7 @@ pub(all) struct AutonomyDecision {
   findings : Array[String]
   remaining_budget : AutonomyBudgetBalance
   checked_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub extend AutonomyBudget with @moonbitlang/core/debug.Debug::{to_repr}

@@ -18,9 +18,10 @@ pub fn remove(PackRegistry, String, String) -> PackRegistry
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct PackRegistry {
   manifests : Array[@pack.MoonPackManifest]
-} derive(Eq, @debug.Debug)
+}
 pub fn PackRegistry::equal(Self, Self) -> Bool
 pub fn PackRegistry::not_equal(Self, Self) -> Bool
 pub fn PackRegistry::to_repr(Self) -> @debug.Repr

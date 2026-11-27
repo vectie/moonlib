@@ -1,20 +1,22 @@
 ///|
 /// Parsed canonical operation identity:
 /// `<product>/<tool>@<pack-version>`.
+#derive(Debug, Eq)
 pub struct OperationRef {
   product_id : String
   tool_id : String
   pack_version : String
-} derive(Debug, Eq)
+}
 
 ///|
 /// Parsed canonical schema identity:
 /// `<product>/<schema>@<schema-version>`.
+#derive(Debug, Eq)
 pub struct SchemaRef {
   product_id : String
   schema_id : String
   schema_version : String
-} derive(Debug, Eq)
+}
 
 ///|
 /// Returns whether a product, tool, schema, pack, or adapter identifier uses

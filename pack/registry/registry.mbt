@@ -1,7 +1,8 @@
 ///|
+#derive(Debug, Eq)
 pub(all) struct PackRegistry {
   manifests : Array[@pack.MoonPackManifest]
-} derive(Debug, Eq)
+}
 
 ///|
 pub extend PackRegistry with @moonbitlang/core/debug.Debug::{to_repr}

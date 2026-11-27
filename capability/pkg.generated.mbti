@@ -23,89 +23,89 @@ pub fn contract_ref_v1(String, String) -> ContractRefV1 raise CapabilityContract
 
 pub fn correlation_ref_v1(String, String, request_id? : String, attempt_id? : String, idempotency_key? : String) -> CorrelationRefV1 raise CapabilityContractError
 
-pub fn decode_adapter_declaration_v1(Json) -> AdapterDeclarationV1 raise CapabilityContractError
+pub fn decode_adapter_declaration_v1(@json.Json) -> AdapterDeclarationV1 raise CapabilityContractError
 
-pub fn decode_adapter_health_v1(Json) -> AdapterHealthV1 raise CapabilityContractError
+pub fn decode_adapter_health_v1(@json.Json) -> AdapterHealthV1 raise CapabilityContractError
 
-pub fn decode_adapter_reconcile_receipt_v1(Json) -> AdapterReconcileReceiptV1 raise CapabilityContractError
+pub fn decode_adapter_reconcile_receipt_v1(@json.Json) -> AdapterReconcileReceiptV1 raise CapabilityContractError
 
-pub fn decode_adapter_request_wire_v1(Json) -> AdapterRequestWireV1 raise CapabilityContractError
+pub fn decode_adapter_request_wire_v1(@json.Json) -> AdapterRequestWireV1 raise CapabilityContractError
 
-pub fn decode_adapter_result_v1(Json) -> AdapterResultV1 raise CapabilityContractError
+pub fn decode_adapter_result_v1(@json.Json) -> AdapterResultV1 raise CapabilityContractError
 
-pub fn decode_authority_decision_ref_v1(Json) -> AuthorityDecisionRefV1 raise CapabilityContractError
+pub fn decode_authority_decision_ref_v1(@json.Json) -> AuthorityDecisionRefV1 raise CapabilityContractError
 
-pub fn decode_capability_catalog_projection_v1(Json) -> CapabilityCatalogProjectionV1 raise CapabilityContractError
+pub fn decode_capability_catalog_projection_v1(@json.Json) -> CapabilityCatalogProjectionV1 raise CapabilityContractError
 
-pub fn decode_contract_ref_v1(Json) -> ContractRefV1 raise CapabilityContractError
+pub fn decode_contract_ref_v1(@json.Json) -> ContractRefV1 raise CapabilityContractError
 
-pub fn decode_correlation_ref_v1(Json) -> CorrelationRefV1 raise CapabilityContractError
+pub fn decode_correlation_ref_v1(@json.Json) -> CorrelationRefV1 raise CapabilityContractError
 
-pub fn decode_delegation_ref_v1(Json) -> DelegationRefV1 raise CapabilityContractError
+pub fn decode_delegation_ref_v1(@json.Json) -> DelegationRefV1 raise CapabilityContractError
 
-pub fn decode_digest_ref_v1(Json) -> DigestRefV1 raise CapabilityContractError
+pub fn decode_digest_ref_v1(@json.Json) -> DigestRefV1 raise CapabilityContractError
 
-pub fn decode_handover_bundle_v1(Json) -> HandoverBundleV1 raise CapabilityContractError
+pub fn decode_handover_bundle_v1(@json.Json) -> HandoverBundleV1 raise CapabilityContractError
 
-pub fn decode_handover_control_envelope_v1(Json, HandoverBundleV1) -> HandoverControlEnvelopeV1 raise CapabilityContractError
+pub fn decode_handover_control_envelope_v1(@json.Json, HandoverBundleV1) -> HandoverControlEnvelopeV1 raise CapabilityContractError
 
-pub fn decode_operation_ref_v1(Json) -> OperationRef raise CapabilityContractError
+pub fn decode_operation_ref_v1(@json.Json) -> OperationRef raise CapabilityContractError
 
-pub fn decode_pack_manifest_projection_v1(Json) -> PackManifestProjectionV1 raise CapabilityContractError
+pub fn decode_pack_manifest_projection_v1(@json.Json) -> PackManifestProjectionV1 raise CapabilityContractError
 
-pub fn decode_principal_ref_v1(Json) -> PrincipalRefV1 raise CapabilityContractError
+pub fn decode_principal_ref_v1(@json.Json) -> PrincipalRefV1 raise CapabilityContractError
 
-pub fn decode_quarantine_metadata_v1(Json) -> QuarantineMetadataV1 raise CapabilityContractError
+pub fn decode_quarantine_metadata_v1(@json.Json) -> QuarantineMetadataV1 raise CapabilityContractError
 
-pub fn decode_schema_ref_v1(Json) -> SchemaRef raise CapabilityContractError
+pub fn decode_schema_ref_v1(@json.Json) -> SchemaRef raise CapabilityContractError
 
-pub fn decode_workspace_ref_v1(Json) -> WorkspaceRefV1 raise CapabilityContractError
+pub fn decode_workspace_ref_v1(@json.Json) -> WorkspaceRefV1 raise CapabilityContractError
 
 pub fn delegation_ref_v1(String, PrincipalRefV1, PrincipalRefV1, String, parent_digest? : String) -> DelegationRefV1 raise CapabilityContractError
 
 pub fn digest_ref_v1(String) -> DigestRefV1 raise CapabilityContractError
 
-pub fn encode_adapter_declaration_v1(AdapterDeclarationV1) -> Json raise CapabilityContractError
+pub fn encode_adapter_declaration_v1(AdapterDeclarationV1) -> @json.Json raise CapabilityContractError
 
-pub fn encode_adapter_health_v1(AdapterHealthV1) -> Json raise CapabilityContractError
+pub fn encode_adapter_health_v1(AdapterHealthV1) -> @json.Json raise CapabilityContractError
 
-pub fn encode_adapter_reconcile_receipt_v1(AdapterReconcileReceiptV1) -> Json raise CapabilityContractError
+pub fn encode_adapter_reconcile_receipt_v1(AdapterReconcileReceiptV1) -> @json.Json raise CapabilityContractError
 
-pub fn encode_adapter_request_wire_v1(AdapterRequestWireV1) -> Json raise CapabilityContractError
+pub fn encode_adapter_request_wire_v1(AdapterRequestWireV1) -> @json.Json raise CapabilityContractError
 
-pub fn encode_adapter_result_v1(AdapterResultV1) -> Json raise CapabilityContractError
+pub fn encode_adapter_result_v1(AdapterResultV1) -> @json.Json raise CapabilityContractError
 
-pub fn encode_authority_decision_ref_v1(AuthorityDecisionRefV1) -> Json
+pub fn encode_authority_decision_ref_v1(AuthorityDecisionRefV1) -> @json.Json
 
-pub fn encode_capability_catalog_projection_v1(CapabilityCatalogProjectionV1) -> Json raise CapabilityContractError
+pub fn encode_capability_catalog_projection_v1(CapabilityCatalogProjectionV1) -> @json.Json raise CapabilityContractError
 
-pub fn encode_contract_ref_v1(ContractRefV1) -> Json
+pub fn encode_contract_ref_v1(ContractRefV1) -> @json.Json
 
-pub fn encode_correlation_ref_v1(CorrelationRefV1) -> Json
+pub fn encode_correlation_ref_v1(CorrelationRefV1) -> @json.Json
 
-pub fn encode_delegation_ref_v1(DelegationRefV1) -> Json
+pub fn encode_delegation_ref_v1(DelegationRefV1) -> @json.Json
 
-pub fn encode_digest_ref_v1(DigestRefV1) -> Json
+pub fn encode_digest_ref_v1(DigestRefV1) -> @json.Json
 
-pub fn encode_handover_bundle_v1(HandoverBundleV1) -> Json
+pub fn encode_handover_bundle_v1(HandoverBundleV1) -> @json.Json
 
-pub fn encode_handover_control_envelope_v1(HandoverControlEnvelopeV1) -> Json
+pub fn encode_handover_control_envelope_v1(HandoverControlEnvelopeV1) -> @json.Json
 
-pub fn encode_operation_ref_v1(OperationRef) -> Json
+pub fn encode_operation_ref_v1(OperationRef) -> @json.Json
 
-pub fn encode_pack_manifest_projection_v1(PackManifestProjectionV1) -> Json raise CapabilityContractError
+pub fn encode_pack_manifest_projection_v1(PackManifestProjectionV1) -> @json.Json raise CapabilityContractError
 
-pub fn encode_principal_ref_v1(PrincipalRefV1) -> Json
+pub fn encode_principal_ref_v1(PrincipalRefV1) -> @json.Json
 
-pub fn encode_quarantine_metadata_v1(QuarantineMetadataV1) -> Json
+pub fn encode_quarantine_metadata_v1(QuarantineMetadataV1) -> @json.Json
 
-pub fn encode_schema_ref_v1(SchemaRef) -> Json
+pub fn encode_schema_ref_v1(SchemaRef) -> @json.Json
 
-pub fn encode_workspace_ref_v1(WorkspaceRefV1) -> Json
+pub fn encode_workspace_ref_v1(WorkspaceRefV1) -> @json.Json
 
 pub fn evidence_artifact_ref_is_canonical(String) -> Bool
 
-pub fn handover_budget_ceilings_v1(max_cost_micro_usd? : Int64, max_runtime_ms? : Int64, max_tokens? : Int64, max_artifacts? : Int) -> HandoverBudgetCeilingsV1 raise CapabilityContractError
+pub fn handover_budget_ceilings_v1(max_cost_micro_usd? : Int64, max_runtime_ms? : Int64, max_tokens? : Int64, max_artifacts? : Int32) -> HandoverBudgetCeilingsV1 raise CapabilityContractError
 
 pub fn handover_bundle_entry_v1(String, String, ContractRefV1, String, ExportClassificationV1, String, untrusted_document? : Bool, executable_content? : Bool) -> HandoverBundleEntryV1 raise CapabilityContractError
 
@@ -148,15 +148,17 @@ pub fn wire_timestamp_is_canonical(String) -> Bool
 pub fn workspace_ref_v1(String, String, String) -> WorkspaceRefV1 raise CapabilityContractError
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror CapabilityContractError {
   InvalidReference(String)
   InvalidWireContract(String, Array[ContractIssueV1])
-} derive(Eq, @debug.Debug)
+}
 pub fn CapabilityContractError::equal(Self, Self) -> Bool
 pub fn CapabilityContractError::not_equal(Self, Self) -> Bool
 pub fn CapabilityContractError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AdapterDeclarationV1 {
   contract_id : String
   adapter_id : String
@@ -165,14 +167,15 @@ pub(all) struct AdapterDeclarationV1 {
   pack_version : String
   protocol : String
   operations : Array[AdapterOperationDeclarationV1]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn AdapterDeclarationV1::conformance_issues(Self) -> Array[ContractIssueV1]
 pub fn AdapterDeclarationV1::equal(Self, Self) -> Bool
-pub fn AdapterDeclarationV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AdapterDeclarationV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn AdapterDeclarationV1::not_equal(Self, Self) -> Bool
-pub fn AdapterDeclarationV1::to_json(Self) -> Json
+pub fn AdapterDeclarationV1::to_json(Self) -> @json.Json
 pub fn AdapterDeclarationV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AdapterHealthV1 {
   contract_id : String
   adapter_id : String
@@ -186,27 +189,29 @@ pub(all) struct AdapterHealthV1 {
   operation_refs : Array[String]
   evidence_ref : String
   evidence_digest : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn AdapterHealthV1::conformance_issues(Self) -> Array[ContractIssueV1]
 pub fn AdapterHealthV1::equal(Self, Self) -> Bool
 pub fn AdapterHealthV1::evidence(Self) -> ContentAddressedEvidenceRefV1
-pub fn AdapterHealthV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AdapterHealthV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn AdapterHealthV1::not_equal(Self, Self) -> Bool
-pub fn AdapterHealthV1::to_json(Self) -> Json
+pub fn AdapterHealthV1::to_json(Self) -> @json.Json
 pub fn AdapterHealthV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AdapterOperationDeclarationV1 {
   operation_id : String
   claim_ceiling : String
   supports_cancel : Bool
   supports_reconcile : Bool
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn AdapterOperationDeclarationV1::equal(Self, Self) -> Bool
-pub fn AdapterOperationDeclarationV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AdapterOperationDeclarationV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn AdapterOperationDeclarationV1::not_equal(Self, Self) -> Bool
-pub fn AdapterOperationDeclarationV1::to_json(Self) -> Json
+pub fn AdapterOperationDeclarationV1::to_json(Self) -> @json.Json
 pub fn AdapterOperationDeclarationV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AdapterReconcileReceiptV1 {
   contract_id : String
   adapter_id : String
@@ -218,14 +223,15 @@ pub(all) struct AdapterReconcileReceiptV1 {
   result : AdapterResultV1
   message : String
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn AdapterReconcileReceiptV1::conformance_issues(Self) -> Array[ContractIssueV1]
 pub fn AdapterReconcileReceiptV1::equal(Self, Self) -> Bool
-pub fn AdapterReconcileReceiptV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AdapterReconcileReceiptV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn AdapterReconcileReceiptV1::not_equal(Self, Self) -> Bool
-pub fn AdapterReconcileReceiptV1::to_json(Self) -> Json
+pub fn AdapterReconcileReceiptV1::to_json(Self) -> @json.Json
 pub fn AdapterReconcileReceiptV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AdapterRequestWireV1 {
   request_id : String
   run_id : String
@@ -243,16 +249,17 @@ pub(all) struct AdapterRequestWireV1 {
   required_claim : String
   input_digest : String
   input_artifacts : Array[String]
-  timeout_ms : Int
+  timeout_ms : Int32
   created_at : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn AdapterRequestWireV1::conformance_issues(Self) -> Array[ContractIssueV1]
 pub fn AdapterRequestWireV1::equal(Self, Self) -> Bool
-pub fn AdapterRequestWireV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AdapterRequestWireV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn AdapterRequestWireV1::not_equal(Self, Self) -> Bool
-pub fn AdapterRequestWireV1::to_json(Self) -> Json
+pub fn AdapterRequestWireV1::to_json(Self) -> @json.Json
 pub fn AdapterRequestWireV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct AdapterResultV1 {
   result_id : String
   request_id : String
@@ -266,21 +273,22 @@ pub(all) struct AdapterResultV1 {
   error_kind : String
   compensable : Bool
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn AdapterResultV1::conformance_issues(Self) -> Array[ContractIssueV1]
 pub fn AdapterResultV1::equal(Self, Self) -> Bool
-pub fn AdapterResultV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AdapterResultV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn AdapterResultV1::not_equal(Self, Self) -> Bool
-pub fn AdapterResultV1::to_json(Self) -> Json
+pub fn AdapterResultV1::to_json(Self) -> @json.Json
 pub fn AdapterResultV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct AuthorityDecisionRefV1 {
   decision_id : String
   principal : PrincipalRefV1
   digest : DigestRefV1
   decided_at : String
   expires_at : String
-} derive(Eq, @debug.Debug)
+}
 pub fn AuthorityDecisionRefV1::decided_at(Self) -> String
 pub fn AuthorityDecisionRefV1::decision_id(Self) -> String
 pub fn AuthorityDecisionRefV1::digest(Self) -> DigestRefV1
@@ -291,6 +299,7 @@ pub fn AuthorityDecisionRefV1::not_equal(Self, Self) -> Bool
 pub fn AuthorityDecisionRefV1::principal(Self) -> PrincipalRefV1
 pub fn AuthorityDecisionRefV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CapabilityCatalogProjectionV1 {
   contract_id : String
   catalog_id : String
@@ -299,26 +308,28 @@ pub(all) struct CapabilityCatalogProjectionV1 {
   products : Array[CatalogProductProjectionV1]
   operations : Array[CatalogOperationProjectionV1]
   issues : Array[CatalogIssueProjectionV1]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn CapabilityCatalogProjectionV1::conformance_issues(Self) -> Array[ContractIssueV1]
 pub fn CapabilityCatalogProjectionV1::equal(Self, Self) -> Bool
-pub fn CapabilityCatalogProjectionV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn CapabilityCatalogProjectionV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn CapabilityCatalogProjectionV1::not_equal(Self, Self) -> Bool
-pub fn CapabilityCatalogProjectionV1::to_json(Self) -> Json
+pub fn CapabilityCatalogProjectionV1::to_json(Self) -> @json.Json
 pub fn CapabilityCatalogProjectionV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CatalogIssueProjectionV1 {
   code : String
   subject : String
   detail : String
   suggestions : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn CatalogIssueProjectionV1::equal(Self, Self) -> Bool
-pub fn CatalogIssueProjectionV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn CatalogIssueProjectionV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn CatalogIssueProjectionV1::not_equal(Self, Self) -> Bool
-pub fn CatalogIssueProjectionV1::to_json(Self) -> Json
+pub fn CatalogIssueProjectionV1::to_json(Self) -> @json.Json
 pub fn CatalogIssueProjectionV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CatalogOperationProjectionV1 {
   operation_ref : String
   product_id : String
@@ -339,53 +350,57 @@ pub(all) struct CatalogOperationProjectionV1 {
   health_valid_until : String
   health_evidence_ref : String
   health_evidence_digest : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn CatalogOperationProjectionV1::conformance_issues(Self) -> Array[ContractIssueV1]
 pub fn CatalogOperationProjectionV1::equal(Self, Self) -> Bool
-pub fn CatalogOperationProjectionV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn CatalogOperationProjectionV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn CatalogOperationProjectionV1::health_evidence(Self) -> ContentAddressedEvidenceRefV1
 pub fn CatalogOperationProjectionV1::not_equal(Self, Self) -> Bool
-pub fn CatalogOperationProjectionV1::to_json(Self) -> Json
+pub fn CatalogOperationProjectionV1::to_json(Self) -> @json.Json
 pub fn CatalogOperationProjectionV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CatalogProductProjectionV1 {
   product_id : String
   pack_id : String
   pack_version : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn CatalogProductProjectionV1::equal(Self, Self) -> Bool
-pub fn CatalogProductProjectionV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn CatalogProductProjectionV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn CatalogProductProjectionV1::not_equal(Self, Self) -> Bool
-pub fn CatalogProductProjectionV1::to_json(Self) -> Json
+pub fn CatalogProductProjectionV1::to_json(Self) -> @json.Json
 pub fn CatalogProductProjectionV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct ContentAddressedEvidenceRefV1 {
   evidence_ref : String
   evidence_digest : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn ContentAddressedEvidenceRefV1::conformance_issues(Self) -> Array[ContractIssueV1]
 pub fn ContentAddressedEvidenceRefV1::equal(Self, Self) -> Bool
 pub fn ContentAddressedEvidenceRefV1::evidence_digest(Self) -> String
 pub fn ContentAddressedEvidenceRefV1::evidence_ref(Self) -> String
-pub fn ContentAddressedEvidenceRefV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ContentAddressedEvidenceRefV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn ContentAddressedEvidenceRefV1::not_equal(Self, Self) -> Bool
-pub fn ContentAddressedEvidenceRefV1::to_json(Self) -> Json
+pub fn ContentAddressedEvidenceRefV1::to_json(Self) -> @json.Json
 pub fn ContentAddressedEvidenceRefV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ContractIssueV1 {
   field : String
   message : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn ContractIssueV1::equal(Self, Self) -> Bool
-pub fn ContractIssueV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ContractIssueV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn ContractIssueV1::not_equal(Self, Self) -> Bool
-pub fn ContractIssueV1::to_json(Self) -> Json
+pub fn ContractIssueV1::to_json(Self) -> @json.Json
 pub fn ContractIssueV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct ContractRefV1 {
   contract_id : String
   contract_version : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ContractRefV1::contract_id(Self) -> String
 pub fn ContractRefV1::contract_version(Self) -> String
 pub fn ContractRefV1::equal(Self, Self) -> Bool
@@ -393,13 +408,14 @@ pub fn ContractRefV1::format(Self) -> String
 pub fn ContractRefV1::not_equal(Self, Self) -> Bool
 pub fn ContractRefV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct CorrelationRefV1 {
   run_id : String
   work_item_id : String
   request_id : String?
   attempt_id : String?
   idempotency_key : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn CorrelationRefV1::attempt_id(Self) -> String?
 pub fn CorrelationRefV1::canonical_text(Self) -> String
 pub fn CorrelationRefV1::equal(Self, Self) -> Bool
@@ -410,13 +426,14 @@ pub fn CorrelationRefV1::run_id(Self) -> String
 pub fn CorrelationRefV1::to_repr(Self) -> @debug.Repr
 pub fn CorrelationRefV1::work_item_id(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct DelegationRefV1 {
   delegation_id : String
   delegator : PrincipalRefV1
   delegate : PrincipalRefV1
   digest : DigestRefV1
   parent_digest : DigestRefV1?
-} derive(Eq, @debug.Debug)
+}
 pub fn DelegationRefV1::delegate(Self) -> PrincipalRefV1
 pub fn DelegationRefV1::delegation_id(Self) -> String
 pub fn DelegationRefV1::delegator(Self) -> PrincipalRefV1
@@ -426,12 +443,13 @@ pub fn DelegationRefV1::not_equal(Self, Self) -> Bool
 pub fn DelegationRefV1::parent_digest(Self) -> DigestRefV1?
 pub fn DelegationRefV1::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub struct DigestRefV1 {
   text : String
-} derive(Compare, Eq, Hash, @debug.Debug)
-pub fn DigestRefV1::compare(Self, Self) -> Int
+}
+pub fn DigestRefV1::compare(Self, Self) -> Int32
 pub fn DigestRefV1::equal(Self, Self) -> Bool
-pub fn DigestRefV1::hash(Self) -> Int
+pub fn DigestRefV1::hash(Self) -> Int32
 pub fn DigestRefV1::hash_combine(Self, Hasher) -> Unit
 pub fn DigestRefV1::not_equal(Self, Self) -> Bool
 pub fn DigestRefV1::op_ge(Self, Self) -> Bool
@@ -441,31 +459,34 @@ pub fn DigestRefV1::op_lt(Self, Self) -> Bool
 pub fn DigestRefV1::text(Self) -> String
 pub fn DigestRefV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ExportClassificationV1 {
   Public
   Internal
   Confidential
   Secret
-} derive(Eq, @debug.Debug)
+}
 pub fn ExportClassificationV1::equal(Self, Self) -> Bool
 pub fn ExportClassificationV1::id(Self) -> String
 pub fn ExportClassificationV1::not_equal(Self, Self) -> Bool
 pub fn ExportClassificationV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct HandoverBudgetCeilingsV1 {
   max_cost_micro_usd : Int64?
   max_runtime_ms : Int64?
   max_tokens : Int64?
-  max_artifacts : Int?
-} derive(Eq, @debug.Debug)
+  max_artifacts : Int32?
+}
 pub fn HandoverBudgetCeilingsV1::equal(Self, Self) -> Bool
-pub fn HandoverBudgetCeilingsV1::max_artifacts(Self) -> Int?
+pub fn HandoverBudgetCeilingsV1::max_artifacts(Self) -> Int32?
 pub fn HandoverBudgetCeilingsV1::max_cost_micro_usd(Self) -> Int64?
 pub fn HandoverBudgetCeilingsV1::max_runtime_ms(Self) -> Int64?
 pub fn HandoverBudgetCeilingsV1::max_tokens(Self) -> Int64?
 pub fn HandoverBudgetCeilingsV1::not_equal(Self, Self) -> Bool
 pub fn HandoverBudgetCeilingsV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct HandoverBundleEntryV1 {
   artifact : ContentAddressedEvidenceRefV1
   contract : ContractRefV1
@@ -474,7 +495,7 @@ pub struct HandoverBundleEntryV1 {
   provenance_digest : DigestRefV1
   untrusted_document : Bool
   executable_content : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn HandoverBundleEntryV1::artifact(Self) -> ContentAddressedEvidenceRefV1
 pub fn HandoverBundleEntryV1::classification(Self) -> ExportClassificationV1
 pub fn HandoverBundleEntryV1::contract(Self) -> ContractRefV1
@@ -484,6 +505,7 @@ pub fn HandoverBundleEntryV1::not_equal(Self, Self) -> Bool
 pub fn HandoverBundleEntryV1::to_repr(Self) -> @debug.Repr
 pub fn HandoverBundleEntryV1::untrusted_document(Self) -> Bool
 
+#derive(Eq, @debug.Debug)
 pub struct HandoverBundleV1 {
   bundle_id : String
   workspace : WorkspaceRefV1
@@ -492,7 +514,7 @@ pub struct HandoverBundleV1 {
   excluded_secret_refs : ReadOnlyArray[String]
   created_at : String
   content_digest : DigestRefV1
-} derive(Eq, @debug.Debug)
+}
 pub fn HandoverBundleV1::bundle_id(Self) -> String
 pub fn HandoverBundleV1::content_digest(Self) -> DigestRefV1
 pub fn HandoverBundleV1::created_by(Self) -> PrincipalRefV1
@@ -504,6 +526,7 @@ pub fn HandoverBundleV1::requires_quarantine(Self) -> Bool
 pub fn HandoverBundleV1::to_repr(Self) -> @debug.Repr
 pub fn HandoverBundleV1::workspace(Self) -> WorkspaceRefV1
 
+#derive(Eq, @debug.Debug)
 pub struct HandoverContinuationContextV1 {
   purpose : String
   run_ref : String
@@ -514,7 +537,7 @@ pub struct HandoverContinuationContextV1 {
   budget_ceilings : HandoverBudgetCeilingsV1?
   compatibility_requirements : ReadOnlyArray[ContractRefV1]
   previous_handover : PreviousHandoverRefV1?
-} derive(Eq, @debug.Debug)
+}
 pub fn HandoverContinuationContextV1::attempt_ref(Self) -> String?
 pub fn HandoverContinuationContextV1::budget_ceilings(Self) -> HandoverBudgetCeilingsV1?
 pub fn HandoverContinuationContextV1::checkpoint(Self) -> ContentAddressedEvidenceRefV1?
@@ -528,6 +551,7 @@ pub fn HandoverContinuationContextV1::stage_ref(Self) -> String?
 pub fn HandoverContinuationContextV1::to_repr(Self) -> @debug.Repr
 pub fn HandoverContinuationContextV1::work_ref(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct HandoverControlEnvelopeV1 {
   handover_id : String
   bundle_digest : DigestRefV1
@@ -554,7 +578,7 @@ pub struct HandoverControlEnvelopeV1 {
   created_at : String
   expires_at : String
   envelope_digest : DigestRefV1
-} derive(Eq, @debug.Debug)
+}
 pub fn HandoverControlEnvelopeV1::acceptance_criteria(Self) -> ReadOnlyArray[String]
 pub fn HandoverControlEnvelopeV1::blockers(Self) -> ReadOnlyArray[String]
 pub fn HandoverControlEnvelopeV1::bundle_digest(Self) -> DigestRefV1
@@ -585,6 +609,7 @@ pub fn HandoverControlEnvelopeV1::target_product_id(Self) -> String
 pub fn HandoverControlEnvelopeV1::to_repr(Self) -> @debug.Repr
 pub fn HandoverControlEnvelopeV1::workspace(Self) -> WorkspaceRefV1
 
+#derive(Eq, @debug.Debug)
 pub struct HandoverSignatureMetadataV1 {
   signer : PrincipalRefV1
   algorithm : String
@@ -592,18 +617,19 @@ pub struct HandoverSignatureMetadataV1 {
   signed_bundle_digest : DigestRefV1
   signature : ContentAddressedEvidenceRefV1
   signed_at : String
-} derive(Eq, @debug.Debug)
+}
 pub fn HandoverSignatureMetadataV1::equal(Self, Self) -> Bool
 pub fn HandoverSignatureMetadataV1::not_equal(Self, Self) -> Bool
 pub fn HandoverSignatureMetadataV1::signed_bundle_digest(Self) -> DigestRefV1
 pub fn HandoverSignatureMetadataV1::signer(Self) -> PrincipalRefV1
 pub fn HandoverSignatureMetadataV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct OperationRef {
   product_id : String
   tool_id : String
   pack_version : String
-} derive(Eq, @debug.Debug)
+}
 pub fn OperationRef::equal(Self, Self) -> Bool
 pub fn OperationRef::format(Self) -> String
 pub fn OperationRef::is_canonical(Self) -> Bool
@@ -613,20 +639,22 @@ pub fn OperationRef::product_id(Self) -> String
 pub fn OperationRef::to_repr(Self) -> @debug.Repr
 pub fn OperationRef::tool_id(Self) -> String
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PackManifestProjectionV1 {
   id : String
   product_id : String
   version : String
   schemas : Array[PackSchemaProjectionV1]
   tools : Array[PackOperationProjectionV1]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn PackManifestProjectionV1::conformance_issues(Self) -> Array[ContractIssueV1]
 pub fn PackManifestProjectionV1::equal(Self, Self) -> Bool
-pub fn PackManifestProjectionV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn PackManifestProjectionV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn PackManifestProjectionV1::not_equal(Self, Self) -> Bool
-pub fn PackManifestProjectionV1::to_json(Self) -> Json
+pub fn PackManifestProjectionV1::to_json(Self) -> @json.Json
 pub fn PackManifestProjectionV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PackOperationProjectionV1 {
   id : String
   owner_product : String
@@ -636,50 +664,54 @@ pub(all) struct PackOperationProjectionV1 {
   idempotent : Bool
   evidence_outputs : Array[String]
   review_required : Bool
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn PackOperationProjectionV1::equal(Self, Self) -> Bool
-pub fn PackOperationProjectionV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn PackOperationProjectionV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn PackOperationProjectionV1::not_equal(Self, Self) -> Bool
-pub fn PackOperationProjectionV1::to_json(Self) -> Json
+pub fn PackOperationProjectionV1::to_json(Self) -> @json.Json
 pub fn PackOperationProjectionV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PackSchemaProjectionV1 {
   id : String
   version : String
   path : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn PackSchemaProjectionV1::equal(Self, Self) -> Bool
-pub fn PackSchemaProjectionV1::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn PackSchemaProjectionV1::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn PackSchemaProjectionV1::not_equal(Self, Self) -> Bool
-pub fn PackSchemaProjectionV1::to_json(Self) -> Json
+pub fn PackSchemaProjectionV1::to_json(Self) -> @json.Json
 pub fn PackSchemaProjectionV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct PreviousHandoverRefV1 {
   handover_id : String
   envelope_digest : DigestRefV1
-} derive(Eq, @debug.Debug)
+}
 pub fn PreviousHandoverRefV1::envelope_digest(Self) -> DigestRefV1
 pub fn PreviousHandoverRefV1::equal(Self, Self) -> Bool
 pub fn PreviousHandoverRefV1::handover_id(Self) -> String
 pub fn PreviousHandoverRefV1::not_equal(Self, Self) -> Bool
 pub fn PreviousHandoverRefV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PrincipalKindV1 {
   Human
   Agent
   Service
-} derive(Eq, @debug.Debug)
+}
 pub fn PrincipalKindV1::equal(Self, Self) -> Bool
 pub fn PrincipalKindV1::id(Self) -> String
 pub fn PrincipalKindV1::not_equal(Self, Self) -> Bool
 pub fn PrincipalKindV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct PrincipalRefV1 {
   principal_id : String
   kind : PrincipalKindV1
   issuer : String
   subject : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PrincipalRefV1::canonical_text(Self) -> String
 pub fn PrincipalRefV1::equal(Self, Self) -> Bool
 pub fn PrincipalRefV1::issuer(Self) -> String
@@ -689,33 +721,36 @@ pub fn PrincipalRefV1::principal_id(Self) -> String
 pub fn PrincipalRefV1::subject(Self) -> String
 pub fn PrincipalRefV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct QuarantineMetadataV1 {
   status : QuarantineStatusV1
   evidence_refs : ReadOnlyArray[ContentAddressedEvidenceRefV1]
   reason : String
-} derive(Eq, @debug.Debug)
+}
 pub fn QuarantineMetadataV1::equal(Self, Self) -> Bool
 pub fn QuarantineMetadataV1::evidence_refs(Self) -> ReadOnlyArray[ContentAddressedEvidenceRefV1]
 pub fn QuarantineMetadataV1::not_equal(Self, Self) -> Bool
 pub fn QuarantineMetadataV1::status(Self) -> QuarantineStatusV1
 pub fn QuarantineMetadataV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum QuarantineStatusV1 {
   NotRequired
   Pending
   Cleared
   Rejected
-} derive(Eq, @debug.Debug)
+}
 pub fn QuarantineStatusV1::equal(Self, Self) -> Bool
 pub fn QuarantineStatusV1::id(Self) -> String
 pub fn QuarantineStatusV1::not_equal(Self, Self) -> Bool
 pub fn QuarantineStatusV1::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct SchemaRef {
   product_id : String
   schema_id : String
   schema_version : String
-} derive(Eq, @debug.Debug)
+}
 pub fn SchemaRef::equal(Self, Self) -> Bool
 pub fn SchemaRef::format(Self) -> String
 pub fn SchemaRef::is_canonical(Self) -> Bool
@@ -725,11 +760,12 @@ pub fn SchemaRef::schema_id(Self) -> String
 pub fn SchemaRef::schema_version(Self) -> String
 pub fn SchemaRef::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct WorkspaceRefV1 {
   workspace_id : String
   revision : String
   digest : DigestRefV1
-} derive(Eq, @debug.Debug)
+}
 pub fn WorkspaceRefV1::canonical_text(Self) -> String
 pub fn WorkspaceRefV1::digest(Self) -> DigestRefV1
 pub fn WorkspaceRefV1::equal(Self, Self) -> Bool

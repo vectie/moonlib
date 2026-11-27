@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum DeclarationKind {
   Goal
   Research
@@ -7,7 +8,7 @@ pub(all) enum DeclarationKind {
   Experiment
   Validation
   Acceptance
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn DeclarationKind::id(self : DeclarationKind) -> String {
@@ -23,6 +24,7 @@ pub fn DeclarationKind::id(self : DeclarationKind) -> String {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct ExecutableDeclaration {
   declaration_id : String
   book_id : String
@@ -34,7 +36,7 @@ pub(all) struct ExecutableDeclaration {
   requires : Array[String]
   acceptance_criteria : Array[String]
   requested_authority : AuthorityClass
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn ExecutableDeclaration::quality_issues(

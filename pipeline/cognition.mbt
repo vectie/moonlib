@@ -1,9 +1,10 @@
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum CognitionGapKind {
   InformationGap
   CognitionGap
   ExecutionGap
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn CognitionGapKind::id(self : CognitionGapKind) -> String {
@@ -15,6 +16,7 @@ pub fn CognitionGapKind::id(self : CognitionGapKind) -> String {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct KnowledgeGap {
   gap_id : String
   book_id : String
@@ -27,7 +29,7 @@ pub(all) struct KnowledgeGap {
   resolution_criteria : Array[String]
   status : String
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn KnowledgeGap::quality_issues(self : KnowledgeGap) -> Array[String] {
@@ -54,6 +56,7 @@ pub fn KnowledgeGap::quality_issues(self : KnowledgeGap) -> Array[String] {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct BeliefUpdate {
   update_id : String
   book_id : String
@@ -64,7 +67,7 @@ pub(all) struct BeliefUpdate {
   confidence : Double
   affected_refs : Array[String]
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn BeliefUpdate::quality_issues(self : BeliefUpdate) -> Array[String] {
@@ -91,6 +94,7 @@ pub fn BeliefUpdate::quality_issues(self : BeliefUpdate) -> Array[String] {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct LearnedProcedure {
   procedure_id : String
   book_id : String
@@ -103,7 +107,7 @@ pub(all) struct LearnedProcedure {
   evidence_refs : Array[String]
   status : String
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn LearnedProcedure::quality_issues(
@@ -135,6 +139,7 @@ pub fn LearnedProcedure::quality_issues(
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct BookkeeperReflection {
   reflection_id : String
   book_id : String
@@ -148,7 +153,7 @@ pub(all) struct BookkeeperReflection {
   uncertainty : Array[String]
   requested_authority : AuthorityClass
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn BookkeeperReflection::quality_issues(

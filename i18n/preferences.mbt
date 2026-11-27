@@ -1,12 +1,13 @@
 ///|
 /// User-level language preferences shared by Moon Suite products. Interface,
 /// assistant response, and document language are deliberately independent.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LanguagePreferences {
   interface_locale : String
   assistant_language : String
   default_document_language : String
   product_locale_overrides : Map[String, String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn default_language_preferences() -> LanguagePreferences {

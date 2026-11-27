@@ -2,11 +2,12 @@
 /// The kind of principal that performed or received a governed action.
 /// Authentication and authorization remain host responsibilities; this enum
 /// only prevents humans, agents, and services from being conflated on wire.
+#derive(Debug, Eq)
 pub(all) enum PrincipalKindV1 {
   Human
   Agent
   Service
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn PrincipalKindV1::id(self : PrincipalKindV1) -> String {
@@ -33,12 +34,13 @@ fn principal_kind_v1_from_id(
 /// A validated identity for a human, agent, or service. The issuer/subject pair
 /// is retained separately from the suite-local id so a UI label can never be
 /// mistaken for authenticated identity.
+#derive(Debug, Eq)
 pub struct PrincipalRefV1 {
   principal_id : String
   kind : PrincipalKindV1
   issuer : String
   subject : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn principal_ref_v1(
@@ -83,9 +85,10 @@ pub fn PrincipalRefV1::canonical_text(self : PrincipalRefV1) -> String {
 ///|
 /// A validated SHA-256 identity. The bytes are not trusted merely because a
 /// digest is well formed; consumers still verify the referenced bytes.
+#derive(Debug, Eq, Compare, Hash)
 pub struct DigestRefV1 {
   text : String
-} derive(Debug, Eq, Compare, Hash)
+}
 
 ///|
 pub fn digest_ref_v1(
@@ -126,10 +129,11 @@ pub fn sha256_digest_ref_v1(bytes : Bytes) -> DigestRefV1 {
 
 ///|
 /// A versioned contract identity distinct from an operation or schema.
+#derive(Debug, Eq)
 pub struct ContractRefV1 {
   contract_id : String
   contract_version : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn contract_ref_v1(
@@ -160,11 +164,12 @@ pub fn ContractRefV1::format(self : ContractRefV1) -> String {
 
 ///|
 /// A content-bound workspace identity. It does not grant access to the path.
+#derive(Debug, Eq)
 pub struct WorkspaceRefV1 {
   workspace_id : String
   revision : String
   digest : DigestRefV1
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn workspace_ref_v1(
@@ -220,13 +225,14 @@ fn portable_correlation_token(value : String) -> Bool {
 ///|
 /// Exact cross-product correlation. Empty optional identities are represented
 /// as `None`, never as magic empty strings.
+#derive(Debug, Eq)
 pub struct CorrelationRefV1 {
   run_id : String
   work_item_id : String
   request_id : String?
   attempt_id : String?
   idempotency_key : String?
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn correlation_ref_v1(
@@ -282,13 +288,14 @@ pub fn CorrelationRefV1::canonical_text(self : CorrelationRefV1) -> String {
 ///|
 /// Reference to an immutable, content-bound delegation. Scope and budgets live
 /// in the owning runtime record; this shared value only preserves the chain.
+#derive(Debug, Eq)
 pub struct DelegationRefV1 {
   delegation_id : String
   delegator : PrincipalRefV1
   delegate : PrincipalRefV1
   digest : DigestRefV1
   parent_digest : DigestRefV1?
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn delegation_ref_v1(
@@ -342,13 +349,14 @@ pub fn DelegationRefV1::parent_digest(self : DelegationRefV1) -> DigestRefV1? {
 /// Reference to a fresh authority decision. A handover may cite an older
 /// decision as evidence, but an importing runtime must require a decision that
 /// names its own receiver principal and remains unexpired.
+#derive(Debug, Eq)
 pub struct AuthorityDecisionRefV1 {
   decision_id : String
   principal : PrincipalRefV1
   digest : DigestRefV1
   decided_at : String
   expires_at : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn authority_decision_ref_v1(

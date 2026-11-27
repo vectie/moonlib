@@ -3,6 +3,7 @@ package "vectie/moonlib/pipeline"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -12,13 +13,13 @@ pub fn authorize_autonomy_event(AutonomyEnvelope, AutonomyEventRequest, Autonomy
 
 pub fn autonomy_artifact_ref_is_safe(String) -> Bool
 
-pub fn autonomy_budget_usage_json(AutonomyBudgetUsage) -> Json
+pub fn autonomy_budget_usage_json(AutonomyBudgetUsage) -> @json.Json
 
 pub fn autonomy_digest_is_valid(String) -> Bool
 
-pub fn autonomy_envelope_json(AutonomyEnvelope) -> Json
+pub fn autonomy_envelope_json(AutonomyEnvelope) -> @json.Json
 
-pub fn autonomy_event_request_json(AutonomyEventRequest) -> Json
+pub fn autonomy_event_request_json(AutonomyEventRequest) -> @json.Json
 
 pub fn autonomy_timestamp_is_canonical(String) -> Bool
 
@@ -32,23 +33,23 @@ pub fn contract_family() -> String
 
 pub fn contract_kinds() -> Array[ContractKind]
 
-pub fn decode_autonomy_budget(Json) -> AutonomyBudget raise
+pub fn decode_autonomy_budget(@json.Json) -> AutonomyBudget raise
 
-pub fn decode_autonomy_budget_usage(Json) -> AutonomyBudgetUsage raise
+pub fn decode_autonomy_budget_usage(@json.Json) -> AutonomyBudgetUsage raise
 
-pub fn decode_autonomy_envelope(Json) -> AutonomyEnvelope raise
+pub fn decode_autonomy_envelope(@json.Json) -> AutonomyEnvelope raise
 
-pub fn decode_autonomy_event_request(Json) -> AutonomyEventRequest raise
+pub fn decode_autonomy_event_request(@json.Json) -> AutonomyEventRequest raise
 
 pub fn disclosure_level_from_id(String) -> DisclosureLevel raise
 
-pub fn has_required_fields(ContractKind, Json) -> Bool
+pub fn has_required_fields(ContractKind, @json.Json) -> Bool
 
 pub fn intervention_category_from_id(String) -> InterventionCategory raise
 
 pub fn intervention_scorecard(String, Array[InterventionRecord], String) -> InterventionScorecard
 
-pub fn missing_required_fields(ContractKind, Json) -> Array[String]
+pub fn missing_required_fields(ContractKind, @json.Json) -> Array[String]
 
 pub fn quality_dimensions() -> Array[String]
 
@@ -58,7 +59,7 @@ pub fn representation_transition_issues(RepresentationClass, RepresentationClass
 
 pub fn required_fields(ContractKind) -> Array[String]
 
-pub fn schema_json(ContractKind) -> Json
+pub fn schema_json(ContractKind) -> @json.Json
 
 pub fn spatial_lineage_relation_from_id(String) -> SpatialLineageRelation raise
 
@@ -69,6 +70,7 @@ pub fn validate_constitutional_conformance(Array[ProductBoundary], ConformanceSu
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct ArtifactRef {
   artifact_id : String
   producer : String
@@ -76,13 +78,14 @@ pub(all) struct ArtifactRef {
   uri : String
   authority : String
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn ArtifactRef::equal(Self, Self) -> Bool
 pub fn ArtifactRef::not_equal(Self, Self) -> Bool
 pub fn ArtifactRef::quality_issues(Self) -> Array[String]
-pub fn ArtifactRef::to_json(Self) -> Json
+pub fn ArtifactRef::to_json(Self) -> @json.Json
 pub fn ArtifactRef::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum AuthorityClass {
   Observe
   CognitiveMaintenance
@@ -90,11 +93,11 @@ pub(all) enum AuthorityClass {
   WorkspaceMutation
   ExternalEffect
   PhysicalEffect
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
+}
 pub fn AuthorityClass::allows(Self, Self) -> Bool
-pub fn AuthorityClass::compare(Self, Self) -> Int
+pub fn AuthorityClass::compare(Self, Self) -> Int32
 pub fn AuthorityClass::equal(Self, Self) -> Bool
-pub fn AuthorityClass::hash(Self) -> Int
+pub fn AuthorityClass::hash(Self) -> Int32
 pub fn AuthorityClass::hash_combine(Self, Hasher) -> Unit
 pub fn AuthorityClass::id(Self) -> String
 pub fn AuthorityClass::not_equal(Self, Self) -> Bool
@@ -103,9 +106,10 @@ pub fn AuthorityClass::op_gt(Self, Self) -> Bool
 pub fn AuthorityClass::op_le(Self, Self) -> Bool
 pub fn AuthorityClass::op_lt(Self, Self) -> Bool
 pub fn AuthorityClass::requires_explicit_human(Self) -> Bool
-pub fn AuthorityClass::to_json(Self) -> Json
+pub fn AuthorityClass::to_json(Self) -> @json.Json
 pub fn AuthorityClass::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct AuthorityGrant {
   authority_id : String
   actor_id : String
@@ -113,51 +117,55 @@ pub(all) struct AuthorityGrant {
   scope : Array[String]
   granted_by : String
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn AuthorityGrant::equal(Self, Self) -> Bool
 pub fn AuthorityGrant::not_equal(Self, Self) -> Bool
 pub fn AuthorityGrant::quality_issues(Self) -> Array[String]
-pub fn AuthorityGrant::to_json(Self) -> Json
+pub fn AuthorityGrant::to_json(Self) -> @json.Json
 pub fn AuthorityGrant::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct AutonomyBudget {
-  model_tokens : Int
-  tool_calls : Int
-  storage_bytes : Int
-  attempts : Int
-  concurrency : Int
-} derive(Eq, ToJson, @debug.Debug)
+  model_tokens : Int32
+  tool_calls : Int32
+  storage_bytes : Int32
+  attempts : Int32
+  concurrency : Int32
+}
 pub fn AutonomyBudget::equal(Self, Self) -> Bool
 pub fn AutonomyBudget::not_equal(Self, Self) -> Bool
 pub fn AutonomyBudget::quality_issues(Self) -> Array[String]
-pub fn AutonomyBudget::to_json(Self) -> Json
+pub fn AutonomyBudget::to_json(Self) -> @json.Json
 pub fn AutonomyBudget::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct AutonomyBudgetBalance {
-  model_tokens : Int
-  tool_calls : Int
-  storage_bytes : Int
-  attempts : Int
-  concurrency : Int
-} derive(Eq, ToJson, @debug.Debug)
+  model_tokens : Int32
+  tool_calls : Int32
+  storage_bytes : Int32
+  attempts : Int32
+  concurrency : Int32
+}
 pub fn AutonomyBudgetBalance::equal(Self, Self) -> Bool
 pub fn AutonomyBudgetBalance::not_equal(Self, Self) -> Bool
-pub fn AutonomyBudgetBalance::to_json(Self) -> Json
+pub fn AutonomyBudgetBalance::to_json(Self) -> @json.Json
 pub fn AutonomyBudgetBalance::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct AutonomyBudgetUsage {
-  model_tokens : Int
-  tool_calls : Int
-  storage_bytes : Int
-  attempts : Int
-  concurrency : Int
-} derive(Eq, ToJson, @debug.Debug)
+  model_tokens : Int32
+  tool_calls : Int32
+  storage_bytes : Int32
+  attempts : Int32
+  concurrency : Int32
+}
 pub fn AutonomyBudgetUsage::equal(Self, Self) -> Bool
 pub fn AutonomyBudgetUsage::not_equal(Self, Self) -> Bool
 pub fn AutonomyBudgetUsage::quality_issues(Self) -> Array[String]
-pub fn AutonomyBudgetUsage::to_json(Self) -> Json
+pub fn AutonomyBudgetUsage::to_json(Self) -> @json.Json
 pub fn AutonomyBudgetUsage::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct AutonomyDecision {
   contract_id : String
   decision_id : String
@@ -167,12 +175,13 @@ pub(all) struct AutonomyDecision {
   findings : Array[String]
   remaining_budget : AutonomyBudgetBalance
   checked_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn AutonomyDecision::equal(Self, Self) -> Bool
 pub fn AutonomyDecision::not_equal(Self, Self) -> Bool
-pub fn AutonomyDecision::to_json(Self) -> Json
+pub fn AutonomyDecision::to_json(Self) -> @json.Json
 pub fn AutonomyDecision::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct AutonomyEnvelope {
   contract_id : String
   envelope_id : String
@@ -188,13 +197,14 @@ pub(all) struct AutonomyEnvelope {
   recorded_at : String
   expires_at : String
   revoked : Bool
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn AutonomyEnvelope::equal(Self, Self) -> Bool
 pub fn AutonomyEnvelope::not_equal(Self, Self) -> Bool
 pub fn AutonomyEnvelope::quality_issues(Self) -> Array[String]
-pub fn AutonomyEnvelope::to_json(Self) -> Json
+pub fn AutonomyEnvelope::to_json(Self) -> @json.Json
 pub fn AutonomyEnvelope::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct AutonomyEventRequest {
   contract_id : String
   event_id : String
@@ -207,25 +217,27 @@ pub(all) struct AutonomyEventRequest {
   external_destination : String
   budget_request : AutonomyBudgetUsage
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn AutonomyEventRequest::equal(Self, Self) -> Bool
 pub fn AutonomyEventRequest::not_equal(Self, Self) -> Bool
-pub fn AutonomyEventRequest::to_json(Self) -> Json
+pub fn AutonomyEventRequest::to_json(Self) -> @json.Json
 pub fn AutonomyEventRequest::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct AutonomyGrant {
   product_id : String
   operations : Array[String]
   authority_ceiling : AuthorityClass
   claim_ceiling : ClaimClass
   artifact_prefixes : Array[String]
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn AutonomyGrant::equal(Self, Self) -> Bool
 pub fn AutonomyGrant::not_equal(Self, Self) -> Bool
 pub fn AutonomyGrant::quality_issues(Self) -> Array[String]
-pub fn AutonomyGrant::to_json(Self) -> Json
+pub fn AutonomyGrant::to_json(Self) -> @json.Json
 pub fn AutonomyGrant::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct BeliefUpdate {
   update_id : String
   book_id : String
@@ -236,13 +248,14 @@ pub(all) struct BeliefUpdate {
   confidence : Double
   affected_refs : Array[String]
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn BeliefUpdate::equal(Self, Self) -> Bool
 pub fn BeliefUpdate::not_equal(Self, Self) -> Bool
 pub fn BeliefUpdate::quality_issues(Self) -> Array[String]
-pub fn BeliefUpdate::to_json(Self) -> Json
+pub fn BeliefUpdate::to_json(Self) -> @json.Json
 pub fn BeliefUpdate::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct BookkeeperReflection {
   reflection_id : String
   book_id : String
@@ -256,13 +269,14 @@ pub(all) struct BookkeeperReflection {
   uncertainty : Array[String]
   requested_authority : AuthorityClass
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn BookkeeperReflection::equal(Self, Self) -> Bool
 pub fn BookkeeperReflection::not_equal(Self, Self) -> Bool
 pub fn BookkeeperReflection::quality_issues(Self) -> Array[String]
-pub fn BookkeeperReflection::to_json(Self) -> Json
+pub fn BookkeeperReflection::to_json(Self) -> @json.Json
 pub fn BookkeeperReflection::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct BrowserActionReceipt {
   contract_id : String
   receipt_id : String
@@ -281,21 +295,22 @@ pub(all) struct BrowserActionReceipt {
   observations : Array[String]
   evidence_refs : Array[String]
   completed_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn BrowserActionReceipt::equal(Self, Self) -> Bool
 pub fn BrowserActionReceipt::not_equal(Self, Self) -> Bool
 pub fn BrowserActionReceipt::quality_issues(Self) -> Array[String]
-pub fn BrowserActionReceipt::to_json(Self) -> Json
+pub fn BrowserActionReceipt::to_json(Self) -> @json.Json
 pub fn BrowserActionReceipt::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum BrowserActor {
   HumanUser
   Agent
   Replay
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn BrowserActor::compare(Self, Self) -> Int
+}
+pub fn BrowserActor::compare(Self, Self) -> Int32
 pub fn BrowserActor::equal(Self, Self) -> Bool
-pub fn BrowserActor::hash(Self) -> Int
+pub fn BrowserActor::hash(Self) -> Int32
 pub fn BrowserActor::hash_combine(Self, Hasher) -> Unit
 pub fn BrowserActor::id(Self) -> String
 pub fn BrowserActor::not_equal(Self, Self) -> Bool
@@ -303,9 +318,10 @@ pub fn BrowserActor::op_ge(Self, Self) -> Bool
 pub fn BrowserActor::op_gt(Self, Self) -> Bool
 pub fn BrowserActor::op_le(Self, Self) -> Bool
 pub fn BrowserActor::op_lt(Self, Self) -> Bool
-pub fn BrowserActor::to_json(Self) -> Json
+pub fn BrowserActor::to_json(Self) -> @json.Json
 pub fn BrowserActor::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum BrowserOperation {
   RenderLocal
   InspectPage
@@ -316,10 +332,10 @@ pub(all) enum BrowserOperation {
   DownloadExternal
   SubmitExternal
   ControlPhysicalDevice
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn BrowserOperation::compare(Self, Self) -> Int
+}
+pub fn BrowserOperation::compare(Self, Self) -> Int32
 pub fn BrowserOperation::equal(Self, Self) -> Bool
-pub fn BrowserOperation::hash(Self) -> Int
+pub fn BrowserOperation::hash(Self) -> Int32
 pub fn BrowserOperation::hash_combine(Self, Hasher) -> Unit
 pub fn BrowserOperation::id(Self) -> String
 pub fn BrowserOperation::not_equal(Self, Self) -> Bool
@@ -328,9 +344,10 @@ pub fn BrowserOperation::op_gt(Self, Self) -> Bool
 pub fn BrowserOperation::op_le(Self, Self) -> Bool
 pub fn BrowserOperation::op_lt(Self, Self) -> Bool
 pub fn BrowserOperation::required_authority(Self) -> AuthorityClass
-pub fn BrowserOperation::to_json(Self) -> Json
+pub fn BrowserOperation::to_json(Self) -> @json.Json
 pub fn BrowserOperation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct BrowserSessionScope {
   contract_id : String
   session_id : String
@@ -349,13 +366,14 @@ pub(all) struct BrowserSessionScope {
   storage_lifetime : String
   capability_digest : String
   expires_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn BrowserSessionScope::equal(Self, Self) -> Bool
 pub fn BrowserSessionScope::not_equal(Self, Self) -> Bool
 pub fn BrowserSessionScope::quality_issues(Self) -> Array[String]
-pub fn BrowserSessionScope::to_json(Self) -> Json
+pub fn BrowserSessionScope::to_json(Self) -> @json.Json
 pub fn BrowserSessionScope::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum ClaimClass {
   Observation
   ResearchEvidence
@@ -369,11 +387,11 @@ pub(all) enum ClaimClass {
   EngineeringUnitQualified
   PhysicalReadiness
   PhysicalEffectClaim
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
+}
 pub fn ClaimClass::allows(Self, Self) -> Bool
-pub fn ClaimClass::compare(Self, Self) -> Int
+pub fn ClaimClass::compare(Self, Self) -> Int32
 pub fn ClaimClass::equal(Self, Self) -> Bool
-pub fn ClaimClass::hash(Self) -> Int
+pub fn ClaimClass::hash(Self) -> Int32
 pub fn ClaimClass::hash_combine(Self, Hasher) -> Unit
 pub fn ClaimClass::id(Self) -> String
 pub fn ClaimClass::not_equal(Self, Self) -> Bool
@@ -381,17 +399,18 @@ pub fn ClaimClass::op_ge(Self, Self) -> Bool
 pub fn ClaimClass::op_gt(Self, Self) -> Bool
 pub fn ClaimClass::op_le(Self, Self) -> Bool
 pub fn ClaimClass::op_lt(Self, Self) -> Bool
-pub fn ClaimClass::to_json(Self) -> Json
+pub fn ClaimClass::to_json(Self) -> @json.Json
 pub fn ClaimClass::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum CognitionGapKind {
   InformationGap
   CognitionGap
   ExecutionGap
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn CognitionGapKind::compare(Self, Self) -> Int
+}
+pub fn CognitionGapKind::compare(Self, Self) -> Int32
 pub fn CognitionGapKind::equal(Self, Self) -> Bool
-pub fn CognitionGapKind::hash(Self) -> Int
+pub fn CognitionGapKind::hash(Self) -> Int32
 pub fn CognitionGapKind::hash_combine(Self, Hasher) -> Unit
 pub fn CognitionGapKind::id(Self) -> String
 pub fn CognitionGapKind::not_equal(Self, Self) -> Bool
@@ -399,20 +418,22 @@ pub fn CognitionGapKind::op_ge(Self, Self) -> Bool
 pub fn CognitionGapKind::op_gt(Self, Self) -> Bool
 pub fn CognitionGapKind::op_le(Self, Self) -> Bool
 pub fn CognitionGapKind::op_lt(Self, Self) -> Bool
-pub fn CognitionGapKind::to_json(Self) -> Json
+pub fn CognitionGapKind::to_json(Self) -> @json.Json
 pub fn CognitionGapKind::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct ConformanceFinding {
   code : String
   path : String
   message : String
   severity : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn ConformanceFinding::equal(Self, Self) -> Bool
 pub fn ConformanceFinding::not_equal(Self, Self) -> Bool
-pub fn ConformanceFinding::to_json(Self) -> Json
+pub fn ConformanceFinding::to_json(Self) -> @json.Json
 pub fn ConformanceFinding::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct ConformanceSubject {
   subject_id : String
   product_id : String
@@ -422,18 +443,19 @@ pub(all) struct ConformanceSubject {
   output_contracts : Array[String]
   claim : ClaimClass
   criteria : Array[CriterionOwnership]
-  negative_path_count : Int
+  negative_path_count : Int32
   execution_succeeded : Bool
   accepted : Bool
   acceptance_review_ref : String
   workspace_root : String
   artifact_paths : Array[String]
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn ConformanceSubject::equal(Self, Self) -> Bool
 pub fn ConformanceSubject::not_equal(Self, Self) -> Bool
-pub fn ConformanceSubject::to_json(Self) -> Json
+pub fn ConformanceSubject::to_json(Self) -> @json.Json
 pub fn ConformanceSubject::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct ConstitutionConformanceReport {
   contract_id : String
   report_id : String
@@ -442,12 +464,13 @@ pub(all) struct ConstitutionConformanceReport {
   accepted : Bool
   findings : Array[ConformanceFinding]
   checked_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn ConstitutionConformanceReport::equal(Self, Self) -> Bool
 pub fn ConstitutionConformanceReport::not_equal(Self, Self) -> Bool
-pub fn ConstitutionConformanceReport::to_json(Self) -> Json
+pub fn ConstitutionConformanceReport::to_json(Self) -> @json.Json
 pub fn ConstitutionConformanceReport::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum ContractKind {
   Identity
   Authority
@@ -475,10 +498,10 @@ pub(all) enum ContractKind {
   BrowserActionReceiptContract
   SpatialArtifact
   RepresentationTransformContract
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn ContractKind::compare(Self, Self) -> Int
+}
+pub fn ContractKind::compare(Self, Self) -> Int32
 pub fn ContractKind::equal(Self, Self) -> Bool
-pub fn ContractKind::hash(Self) -> Int
+pub fn ContractKind::hash(Self) -> Int32
 pub fn ContractKind::hash_combine(Self, Hasher) -> Unit
 pub fn ContractKind::id(Self) -> String
 pub fn ContractKind::not_equal(Self, Self) -> Bool
@@ -486,21 +509,23 @@ pub fn ContractKind::op_ge(Self, Self) -> Bool
 pub fn ContractKind::op_gt(Self, Self) -> Bool
 pub fn ContractKind::op_le(Self, Self) -> Bool
 pub fn ContractKind::op_lt(Self, Self) -> Bool
-pub fn ContractKind::to_json(Self) -> Json
+pub fn ContractKind::to_json(Self) -> @json.Json
 pub fn ContractKind::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct CriterionOwnership {
   criterion_id : String
   owner_product_id : String
   required_claim : ClaimClass
   negative_path_required : Bool
   evidence_refs : Array[String]
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn CriterionOwnership::equal(Self, Self) -> Bool
 pub fn CriterionOwnership::not_equal(Self, Self) -> Bool
-pub fn CriterionOwnership::to_json(Self) -> Json
+pub fn CriterionOwnership::to_json(Self) -> @json.Json
 pub fn CriterionOwnership::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum DeclarationKind {
   Goal
   Research
@@ -509,10 +534,10 @@ pub(all) enum DeclarationKind {
   Experiment
   Validation
   Acceptance
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn DeclarationKind::compare(Self, Self) -> Int
+}
+pub fn DeclarationKind::compare(Self, Self) -> Int32
 pub fn DeclarationKind::equal(Self, Self) -> Bool
-pub fn DeclarationKind::hash(Self) -> Int
+pub fn DeclarationKind::hash(Self) -> Int32
 pub fn DeclarationKind::hash_combine(Self, Hasher) -> Unit
 pub fn DeclarationKind::id(Self) -> String
 pub fn DeclarationKind::not_equal(Self, Self) -> Bool
@@ -520,17 +545,18 @@ pub fn DeclarationKind::op_ge(Self, Self) -> Bool
 pub fn DeclarationKind::op_gt(Self, Self) -> Bool
 pub fn DeclarationKind::op_le(Self, Self) -> Bool
 pub fn DeclarationKind::op_lt(Self, Self) -> Bool
-pub fn DeclarationKind::to_json(Self) -> Json
+pub fn DeclarationKind::to_json(Self) -> @json.Json
 pub fn DeclarationKind::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum DisclosureLevel {
   User
   Operator
   Developer
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn DisclosureLevel::compare(Self, Self) -> Int
+}
+pub fn DisclosureLevel::compare(Self, Self) -> Int32
 pub fn DisclosureLevel::equal(Self, Self) -> Bool
-pub fn DisclosureLevel::hash(Self) -> Int
+pub fn DisclosureLevel::hash(Self) -> Int32
 pub fn DisclosureLevel::hash_combine(Self, Hasher) -> Unit
 pub fn DisclosureLevel::id(Self) -> String
 pub fn DisclosureLevel::not_equal(Self, Self) -> Bool
@@ -538,9 +564,10 @@ pub fn DisclosureLevel::op_ge(Self, Self) -> Bool
 pub fn DisclosureLevel::op_gt(Self, Self) -> Bool
 pub fn DisclosureLevel::op_le(Self, Self) -> Bool
 pub fn DisclosureLevel::op_lt(Self, Self) -> Bool
-pub fn DisclosureLevel::to_json(Self) -> Json
+pub fn DisclosureLevel::to_json(Self) -> @json.Json
 pub fn DisclosureLevel::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct ExecutableDeclaration {
   declaration_id : String
   book_id : String
@@ -552,22 +579,23 @@ pub(all) struct ExecutableDeclaration {
   requires : Array[String]
   acceptance_criteria : Array[String]
   requested_authority : AuthorityClass
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn ExecutableDeclaration::equal(Self, Self) -> Bool
 pub fn ExecutableDeclaration::not_equal(Self, Self) -> Bool
 pub fn ExecutableDeclaration::quality_issues(Self) -> Array[String]
-pub fn ExecutableDeclaration::to_json(Self) -> Json
+pub fn ExecutableDeclaration::to_json(Self) -> @json.Json
 pub fn ExecutableDeclaration::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum InterventionCategory {
   ConstitutionalAuthority
   OptionalObservation
   RequiredIntervention
   HiddenOrchestration
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn InterventionCategory::compare(Self, Self) -> Int
+}
+pub fn InterventionCategory::compare(Self, Self) -> Int32
 pub fn InterventionCategory::equal(Self, Self) -> Bool
-pub fn InterventionCategory::hash(Self) -> Int
+pub fn InterventionCategory::hash(Self) -> Int32
 pub fn InterventionCategory::hash_combine(Self, Hasher) -> Unit
 pub fn InterventionCategory::id(Self) -> String
 pub fn InterventionCategory::not_equal(Self, Self) -> Bool
@@ -575,9 +603,10 @@ pub fn InterventionCategory::op_ge(Self, Self) -> Bool
 pub fn InterventionCategory::op_gt(Self, Self) -> Bool
 pub fn InterventionCategory::op_le(Self, Self) -> Bool
 pub fn InterventionCategory::op_lt(Self, Self) -> Bool
-pub fn InterventionCategory::to_json(Self) -> Json
+pub fn InterventionCategory::to_json(Self) -> @json.Json
 pub fn InterventionCategory::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct InterventionRecord {
   intervention_id : String
   category : InterventionCategory
@@ -586,29 +615,31 @@ pub(all) struct InterventionRecord {
   reason : String
   evidence_ref : String
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn InterventionRecord::equal(Self, Self) -> Bool
 pub fn InterventionRecord::not_equal(Self, Self) -> Bool
-pub fn InterventionRecord::to_json(Self) -> Json
+pub fn InterventionRecord::to_json(Self) -> @json.Json
 pub fn InterventionRecord::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct InterventionScorecard {
   contract_id : String
   run_id : String
-  constitutional_authority_count : Int
-  optional_observation_count : Int
-  required_intervention_count : Int
-  hidden_orchestration_count : Int
-  normal_path_intervention_count : Int
+  constitutional_authority_count : Int32
+  optional_observation_count : Int32
+  required_intervention_count : Int32
+  hidden_orchestration_count : Int32
+  normal_path_intervention_count : Int32
   unattended_qualified : Bool
   records : Array[InterventionRecord]
   checked_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn InterventionScorecard::equal(Self, Self) -> Bool
 pub fn InterventionScorecard::not_equal(Self, Self) -> Bool
-pub fn InterventionScorecard::to_json(Self) -> Json
+pub fn InterventionScorecard::to_json(Self) -> @json.Json
 pub fn InterventionScorecard::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct KnowledgeGap {
   gap_id : String
   book_id : String
@@ -621,13 +652,14 @@ pub(all) struct KnowledgeGap {
   resolution_criteria : Array[String]
   status : String
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn KnowledgeGap::equal(Self, Self) -> Bool
 pub fn KnowledgeGap::not_equal(Self, Self) -> Bool
 pub fn KnowledgeGap::quality_issues(Self) -> Array[String]
-pub fn KnowledgeGap::to_json(Self) -> Json
+pub fn KnowledgeGap::to_json(Self) -> @json.Json
 pub fn KnowledgeGap::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct LearnedProcedure {
   procedure_id : String
   book_id : String
@@ -640,13 +672,14 @@ pub(all) struct LearnedProcedure {
   evidence_refs : Array[String]
   status : String
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn LearnedProcedure::equal(Self, Self) -> Bool
 pub fn LearnedProcedure::not_equal(Self, Self) -> Bool
 pub fn LearnedProcedure::quality_issues(Self) -> Array[String]
-pub fn LearnedProcedure::to_json(Self) -> Json
+pub fn LearnedProcedure::to_json(Self) -> @json.Json
 pub fn LearnedProcedure::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct ProductBoundary {
   product_id : String
   owner : String
@@ -656,13 +689,14 @@ pub(all) struct ProductBoundary {
   output_contracts : Array[String]
   claim_ceiling : ClaimClass
   prohibited_claims : Array[ClaimClass]
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn ProductBoundary::equal(Self, Self) -> Bool
 pub fn ProductBoundary::not_equal(Self, Self) -> Bool
 pub fn ProductBoundary::quality_issues(Self) -> Array[String]
-pub fn ProductBoundary::to_json(Self) -> Json
+pub fn ProductBoundary::to_json(Self) -> @json.Json
 pub fn ProductBoundary::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum RepresentationClass {
   ReferenceBundle
   SpatialIntent
@@ -672,10 +706,10 @@ pub(all) enum RepresentationClass {
   SimulationModel
   ManufacturingCandidate
   FabricationJob
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn RepresentationClass::compare(Self, Self) -> Int
+}
+pub fn RepresentationClass::compare(Self, Self) -> Int32
 pub fn RepresentationClass::equal(Self, Self) -> Bool
-pub fn RepresentationClass::hash(Self) -> Int
+pub fn RepresentationClass::hash(Self) -> Int32
 pub fn RepresentationClass::hash_combine(Self, Hasher) -> Unit
 pub fn RepresentationClass::id(Self) -> String
 pub fn RepresentationClass::is_engineering_input(Self) -> Bool
@@ -684,9 +718,10 @@ pub fn RepresentationClass::op_ge(Self, Self) -> Bool
 pub fn RepresentationClass::op_gt(Self, Self) -> Bool
 pub fn RepresentationClass::op_le(Self, Self) -> Bool
 pub fn RepresentationClass::op_lt(Self, Self) -> Bool
-pub fn RepresentationClass::to_json(Self) -> Json
+pub fn RepresentationClass::to_json(Self) -> @json.Json
 pub fn RepresentationClass::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct RepresentationTransform {
   contract_id : String
   transform_id : String
@@ -705,13 +740,14 @@ pub(all) struct RepresentationTransform {
   declared_losses : Array[String]
   validation_refs : Array[String]
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn RepresentationTransform::equal(Self, Self) -> Bool
 pub fn RepresentationTransform::not_equal(Self, Self) -> Bool
 pub fn RepresentationTransform::quality_issues(Self) -> Array[String]
-pub fn RepresentationTransform::to_json(Self) -> Json
+pub fn RepresentationTransform::to_json(Self) -> @json.Json
 pub fn RepresentationTransform::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct SpatialArtifactManifest {
   contract_id : String
   artifact_id : String
@@ -736,13 +772,14 @@ pub(all) struct SpatialArtifactManifest {
   forbidden_consumers : Array[String]
   claim_ceiling : ClaimClass
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn SpatialArtifactManifest::equal(Self, Self) -> Bool
 pub fn SpatialArtifactManifest::not_equal(Self, Self) -> Bool
 pub fn SpatialArtifactManifest::quality_issues(Self) -> Array[String]
-pub fn SpatialArtifactManifest::to_json(Self) -> Json
+pub fn SpatialArtifactManifest::to_json(Self) -> @json.Json
 pub fn SpatialArtifactManifest::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum SpatialLineageRelation {
   InterpretedFrom
   ModeledFrom
@@ -757,10 +794,10 @@ pub(all) enum SpatialLineageRelation {
   SupersededBy
   PlacedAs
   SimulatedAs
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn SpatialLineageRelation::compare(Self, Self) -> Int
+}
+pub fn SpatialLineageRelation::compare(Self, Self) -> Int32
 pub fn SpatialLineageRelation::equal(Self, Self) -> Bool
-pub fn SpatialLineageRelation::hash(Self) -> Int
+pub fn SpatialLineageRelation::hash(Self) -> Int32
 pub fn SpatialLineageRelation::hash_combine(Self, Hasher) -> Unit
 pub fn SpatialLineageRelation::id(Self) -> String
 pub fn SpatialLineageRelation::not_equal(Self, Self) -> Bool
@@ -768,23 +805,25 @@ pub fn SpatialLineageRelation::op_ge(Self, Self) -> Bool
 pub fn SpatialLineageRelation::op_gt(Self, Self) -> Bool
 pub fn SpatialLineageRelation::op_le(Self, Self) -> Bool
 pub fn SpatialLineageRelation::op_lt(Self, Self) -> Bool
-pub fn SpatialLineageRelation::to_json(Self) -> Json
+pub fn SpatialLineageRelation::to_json(Self) -> @json.Json
 pub fn SpatialLineageRelation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct WorkGraph {
   graph_id : String
   book_id : String
   declaration_revision : String
   items : Array[WorkItem]
   recorded_at : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn WorkGraph::equal(Self, Self) -> Bool
 pub fn WorkGraph::not_equal(Self, Self) -> Bool
 pub fn WorkGraph::quality_issues(Self) -> Array[String]
 pub fn WorkGraph::runnable_item_ids(Self) -> Array[String]
-pub fn WorkGraph::to_json(Self) -> Json
+pub fn WorkGraph::to_json(Self) -> @json.Json
 pub fn WorkGraph::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct WorkItem {
   work_item_id : String
   declaration_id : String
@@ -794,14 +833,15 @@ pub(all) struct WorkItem {
   input_artifacts : Array[ArtifactRef]
   output_artifacts : Array[ArtifactRef]
   requested_authority : AuthorityClass
-  attempt_count : Int
+  attempt_count : Int32
   blocker : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 pub fn WorkItem::equal(Self, Self) -> Bool
 pub fn WorkItem::not_equal(Self, Self) -> Bool
-pub fn WorkItem::to_json(Self) -> Json
+pub fn WorkItem::to_json(Self) -> @json.Json
 pub fn WorkItem::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug, @json.ToJson)
 pub(all) enum WorkStatus {
   Proposed
   Ready
@@ -813,10 +853,10 @@ pub(all) enum WorkStatus {
   Failed
   Cancelled
   Superseded
-} derive(Compare, Eq, Hash, ToJson, @debug.Debug)
-pub fn WorkStatus::compare(Self, Self) -> Int
+}
+pub fn WorkStatus::compare(Self, Self) -> Int32
 pub fn WorkStatus::equal(Self, Self) -> Bool
-pub fn WorkStatus::hash(Self) -> Int
+pub fn WorkStatus::hash(Self) -> Int32
 pub fn WorkStatus::hash_combine(Self, Hasher) -> Unit
 pub fn WorkStatus::id(Self) -> String
 pub fn WorkStatus::is_terminal(Self) -> Bool
@@ -825,7 +865,7 @@ pub fn WorkStatus::op_ge(Self, Self) -> Bool
 pub fn WorkStatus::op_gt(Self, Self) -> Bool
 pub fn WorkStatus::op_le(Self, Self) -> Bool
 pub fn WorkStatus::op_lt(Self, Self) -> Bool
-pub fn WorkStatus::to_json(Self) -> Json
+pub fn WorkStatus::to_json(Self) -> @json.Json
 pub fn WorkStatus::to_repr(Self) -> @debug.Repr
 
 // Type aliases

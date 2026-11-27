@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct HostActivationProjection {
   contract : String
   pack_id : String
@@ -12,9 +13,10 @@ pub(all) struct HostActivationProjection {
   app_runtime_identity : @pack.AppRuntimeIdentity?
   provider_ports : Array[@pack.ContractRef]
   policies : Array[@pack.ContractRef]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct HostDeactivationProjection {
   contract : String
   pack_id : String
@@ -22,7 +24,7 @@ pub(all) struct HostDeactivationProjection {
   schedule_ids : Array[String]
   app_entrypoint_ids : Array[String]
   preserve_namespaces : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn activation_projection(

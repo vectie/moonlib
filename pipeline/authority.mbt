@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum AuthorityClass {
   Observe
   CognitiveMaintenance
@@ -6,7 +7,7 @@ pub(all) enum AuthorityClass {
   WorkspaceMutation
   ExternalEffect
   PhysicalEffect
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn AuthorityClass::id(self : AuthorityClass) -> String {
@@ -62,6 +63,7 @@ pub fn AuthorityClass::requires_explicit_human(self : AuthorityClass) -> Bool {
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct AuthorityGrant {
   authority_id : String
   actor_id : String
@@ -69,7 +71,7 @@ pub(all) struct AuthorityGrant {
   scope : Array[String]
   granted_by : String
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn AuthorityGrant::quality_issues(self : AuthorityGrant) -> Array[String] {

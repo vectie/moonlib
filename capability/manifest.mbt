@@ -1,13 +1,15 @@
 ///|
 /// Policy-free projection of one schema entry from a MoonPack manifest.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PackSchemaProjectionV1 {
   id : String
   version : String
   path : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 /// Policy-free projection of one tool entry from a MoonPack manifest.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PackOperationProjectionV1 {
   id : String
   owner_product : String
@@ -17,18 +19,19 @@ pub(all) struct PackOperationProjectionV1 {
   idempotent : Bool
   evidence_outputs : Array[String]
   review_required : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 /// The manifest fields needed to exchange capability identity. Installation,
 /// trust, activation, and authority policy remain in the Pack SDK and hosts.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PackManifestProjectionV1 {
   id : String
   product_id : String
   version : String
   schemas : Array[PackSchemaProjectionV1]
   tools : Array[PackOperationProjectionV1]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn PackManifestProjectionV1::conformance_issues(

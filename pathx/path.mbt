@@ -27,7 +27,7 @@ pub fn dirname(path : StringView) -> StringView {
   match path.rev_find("/") {
     None => "."
     Some(index) => {
-      let prefix = path.view(end_offset=index + 1)
+      let prefix = path.clamped_view(end=index + 1)
       let dir = prefix.trim_end(chars="/")
       if dir.is_empty() {
         prefix
@@ -49,12 +49,12 @@ pub fn dirname(path : StringView) -> StringView {
 pub fn basename(path : StringView) -> StringView {
   let trimmed = path.trim_end(chars="/")
   if trimmed.is_empty() && !path.is_empty() {
-    return path.view(end_offset=1)
+    return path.clamped_view(end=1)
   }
   fn scan(current : StringView) -> StringView {
     match current {
       [] => trimmed
-      [.., '/'] as view => trimmed.view(start_offset=view.end_offset())
+      [.., '/'] as view => trimmed.clamped_view(start=view.end_offset())
       [.. view, _] => scan(view)
     }
   }
@@ -87,12 +87,12 @@ pub fn replace_ext(path : StringView, ext : StringView) -> String {
         None | Some(0) => 0
         Some(idx) => basename.length() - idx
       }
-      let directory_stem = path.view(
-        start_offset=0,
-        end_offset=path.length() - old_ext_len,
+      let directory_stem = path.clamped_view(
+        start=0,
+        end=path.length() - old_ext_len,
       )
       let buffer = StringBuilder(
-        size_hint=(directory_stem.length() + ext.length()) << 1,
+        capacity=(directory_stem.length() + ext.length()) << 1,
       )
       buffer.write_stringview(directory_stem)
       buffer.write_stringview(ext)
@@ -108,7 +108,7 @@ pub fn replace_ext(path : StringView, ext : StringView) -> String {
 pub fn stem(path : StringView) -> StringView {
   let base = basename(path)
   let ext = ext(path)
-  base.view(start_offset=0, end_offset=base.length() - ext.length())
+  base.clamped_view(start=0, end=base.length() - ext.length())
 }
 
 ///|
@@ -129,15 +129,12 @@ fn skip_redundant_slashes(rest : StringView) -> StringView {
 
 ///|
 fn split_next_segment(last : StringView) -> (StringView?, StringView) {
-  for current = last.view() {
+  for current = last.clamped_view() {
     match current {
       ['/', .. rest] as view => {
         let part = last
           .data()
-          .view(
-            start_offset=last.start_offset(),
-            end_offset=view.start_offset(),
-          )
+          .clamped_view(start=last.start_offset(), end=view.start_offset())
         break (Some(part), skip_redundant_slashes(rest))
       }
       [_, .. rest] => continue rest
@@ -156,7 +153,7 @@ fn split_next_segment(last : StringView) -> (StringView?, StringView) {
 pub fn split(view : StringView) -> Iter[StringView] {
   let mut state : SplitState = Root
   let mut last = view
-  Iter::new(() => {
+  Iter(() => {
     for ;; {
       match state {
         Root =>

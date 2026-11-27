@@ -2,43 +2,46 @@
 package "vectie/moonlib/spawn"
 
 import {
+  "moonbitlang/core/json",
   "vectie/moonlib/errno",
 }
 
 // Values
-pub fn getpid() -> Int
+pub fn getpid() -> Int32
 
-pub fn getppid() -> Int
+pub fn getppid() -> Int32
 
-pub fn kill(Int, Int) -> Unit raise @errno.Errno
+pub fn kill(Int32, Int32) -> Unit raise @errno.Errno
 
-pub async fn spawn(StringView, Array[StringView], stdin? : String, timeout? : Int, cwd? : StringView, env? : Map[String, String]) -> CompletedProcess
+pub async fn spawn(StringView, Array[StringView], stdin? : String, timeout? : Int32, cwd? : StringView, env? : Map[String, String]) -> CompletedProcess
 
 // Errors
+#derive(@json.ToJson)
 pub suberror Failed {
   Failed(CompletedProcess)
-} derive(ToJson)
+}
 pub fn Failed::output(Self, &Logger) -> Unit
-pub fn Failed::to_json(Self) -> Json
+pub fn Failed::to_json(Self) -> @json.Json
 pub fn Failed::to_string(Self) -> String
 pub impl Show for Failed
 
 pub suberror TimedOut {
-  TimedOut(timeout~ : Int, stdout~ : String, stderr~ : String)
+  TimedOut(timeout~ : Int32, stdout~ : String, stderr~ : String)
 }
 
 // Types and methods
+#derive(@json.ToJson)
 pub struct CompletedProcess {
   exec : String
   args : Array[String]
-  status : Int
+  status : Int32
   stdout : String
   stderr : String
-  elapsed : Int
-  timeout : Int?
-} derive(ToJson)
+  elapsed : Int32
+  timeout : Int32?
+}
 pub fn CompletedProcess::check(Self) -> Unit raise Failed
-pub fn CompletedProcess::to_json(Self) -> Json
+pub fn CompletedProcess::to_json(Self) -> @json.Json
 
 // Type aliases
 

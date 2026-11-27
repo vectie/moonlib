@@ -2,10 +2,11 @@
 /// A workspace-relative artifact reference bound to the digest of its exact
 /// bytes. This type records identity only; it does not read, trust, authorize,
 /// or retain the artifact.
+#derive(Debug, Eq, ToJson, FromJson)
 pub struct ContentAddressedEvidenceRefV1 {
   evidence_ref : String
   evidence_digest : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn ContentAddressedEvidenceRefV1::evidence_ref(

@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub enum ArtifactClass {
   ProductState
   ProductTemp
@@ -6,7 +7,7 @@ pub enum ArtifactClass {
   BookEvidence
   RunLedger
   ExternalToolHome
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub extend ArtifactClass with @moonbitlang/core/debug.Debug::{to_repr}
@@ -83,6 +84,7 @@ pub fn product_tmp_dir(root : String, product_id : String) -> String {
 }
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ProductHome {
   product_id : String
   state_path : String
@@ -90,7 +92,7 @@ pub(all) struct ProductHome {
   cache_path : String
   tmp_path : String
   accepted_output_path : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub extend ProductHome with @moonbitlang/core/debug.Debug::{to_repr}

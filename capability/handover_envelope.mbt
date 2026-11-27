@@ -1,6 +1,7 @@
 ///|
 /// Detached signature metadata. Cryptographic verification remains a host
 /// responsibility; the metadata and signature artifact are digest-bound here.
+#derive(Debug, Eq)
 pub struct HandoverSignatureMetadataV1 {
   signer : PrincipalRefV1
   algorithm : String
@@ -8,7 +9,7 @@ pub struct HandoverSignatureMetadataV1 {
   signed_bundle_digest : DigestRefV1
   signature : ContentAddressedEvidenceRefV1
   signed_at : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn handover_signature_metadata_v1(
@@ -50,6 +51,7 @@ pub fn HandoverSignatureMetadataV1::signed_bundle_digest(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct HandoverSignatureMetadataWireV1 {
   signer : Json
   algorithm : String
@@ -59,7 +61,7 @@ priv struct HandoverSignatureMetadataWireV1 {
   signature_ref : String
   signature_digest : String
   signed_at : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 fn encode_handover_signature_metadata_v1(
@@ -104,6 +106,7 @@ fn decode_handover_signature_metadata_v1(
 /// Immutable control envelope around a portable bundle. It requests authority
 /// but deliberately contains no grant; import always requires a fresh decision
 /// for the exact recipient.
+#derive(Debug, Eq)
 pub struct HandoverControlEnvelopeV1 {
   handover_id : String
   bundle_digest : DigestRefV1
@@ -130,9 +133,10 @@ pub struct HandoverControlEnvelopeV1 {
   created_at : String
   expires_at : String
   envelope_digest : DigestRefV1
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(ToJson)
 priv struct HandoverControlPayloadWireV1 {
   contract_id : String
   handover_id : String
@@ -160,9 +164,10 @@ priv struct HandoverControlPayloadWireV1 {
   signature_metadata : Json?
   created_at : String
   expires_at : String
-} derive(ToJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct HandoverControlWireV1 {
   contract_id : String
   handover_id : String
@@ -191,7 +196,7 @@ priv struct HandoverControlWireV1 {
   created_at : String
   expires_at : String
   envelope_digest : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 fn handover_control_payload_wire_v1(

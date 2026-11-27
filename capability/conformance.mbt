@@ -4,18 +4,20 @@
 /// `field` is a stable field path relative to the value being checked. The
 /// package deliberately does not attach severity or a remediation decision:
 /// those belong to the consuming compiler or runtime.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ContractIssueV1 {
   field : String
   message : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 /// Errors raised while parsing a canonical reference or decoding a typed wire
 /// contract.
+#derive(Debug, Eq)
 pub(all) suberror CapabilityContractError {
   InvalidReference(String)
   InvalidWireContract(String, Array[ContractIssueV1])
-} derive(Debug, Eq)
+}
 
 ///|
 fn add_issue(

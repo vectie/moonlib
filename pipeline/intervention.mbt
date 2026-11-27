@@ -1,10 +1,11 @@
 ///|
+#derive(Debug, Eq, Compare, Hash, ToJson)
 pub(all) enum InterventionCategory {
   ConstitutionalAuthority
   OptionalObservation
   RequiredIntervention
   HiddenOrchestration
-} derive(Debug, Eq, Compare, Hash, ToJson)
+}
 
 ///|
 pub fn InterventionCategory::id(self : InterventionCategory) -> String {
@@ -28,6 +29,7 @@ pub fn intervention_category_from_id(id : String) -> InterventionCategory raise 
 }
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct InterventionRecord {
   intervention_id : String
   category : InterventionCategory
@@ -36,9 +38,10 @@ pub(all) struct InterventionRecord {
   reason : String
   evidence_ref : String
   recorded_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct InterventionScorecard {
   contract_id : String
   run_id : String
@@ -50,7 +53,7 @@ pub(all) struct InterventionScorecard {
   unattended_qualified : Bool
   records : Array[InterventionRecord]
   checked_at : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 pub fn intervention_scorecard(

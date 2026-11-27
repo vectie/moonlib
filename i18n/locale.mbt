@@ -1,16 +1,18 @@
 ///|
 /// A concrete locale supported by the Moon Suite interface.
+#derive(Debug, Eq, Compare, Hash)
 pub(all) enum Locale {
   EnUs
   ZhHans
-} derive(Debug, Eq, Compare, Hash)
+}
 
 ///|
 /// The user's locale choice. `System` delegates to the host/browser locale.
+#derive(Debug, Eq)
 pub(all) enum LocalePreference {
   System
   Explicit(Locale)
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn Locale::tag(self : Locale) -> String {

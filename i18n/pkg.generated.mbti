@@ -31,28 +31,30 @@ pub fn Catalog::missing_keys(Self, Locale) -> Array[String]
 pub fn Catalog::new(String, Map[String, String], Map[String, String]) -> Self
 pub fn Catalog::product_id(Self) -> String
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LanguagePreferences {
   interface_locale : String
   assistant_language : String
   default_document_language : String
   product_locale_overrides : Map[String, String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn LanguagePreferences::equal(Self, Self) -> Bool
-pub fn LanguagePreferences::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn LanguagePreferences::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn LanguagePreferences::interface_preference(Self, StringView) -> LocalePreference
 pub fn LanguagePreferences::not_equal(Self, Self) -> Bool
 pub fn LanguagePreferences::resolve_interface_locale(Self, StringView, StringView) -> Locale
-pub fn LanguagePreferences::to_json(Self) -> Json
+pub fn LanguagePreferences::to_json(Self) -> @json.Json
 pub fn LanguagePreferences::to_repr(Self) -> @debug.Repr
 
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Locale {
   EnUs
   ZhHans
-} derive(Compare, Eq, Hash, @debug.Debug)
-pub fn Locale::compare(Self, Self) -> Int
+}
+pub fn Locale::compare(Self, Self) -> Int32
 pub fn Locale::direction(Self) -> String
 pub fn Locale::equal(Self, Self) -> Bool
-pub fn Locale::hash(Self) -> Int
+pub fn Locale::hash(Self) -> Int32
 pub fn Locale::hash_combine(Self, Hasher) -> Unit
 pub fn Locale::html_lang(Self) -> String
 pub fn Locale::is_chinese(Self) -> Bool
@@ -64,10 +66,11 @@ pub fn Locale::op_lt(Self, Self) -> Bool
 pub fn Locale::tag(Self) -> String
 pub fn Locale::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum LocalePreference {
   System
   Explicit(Locale)
-} derive(Eq, @debug.Debug)
+}
 pub fn LocalePreference::equal(Self, Self) -> Bool
 pub fn LocalePreference::not_equal(Self, Self) -> Bool
 pub fn LocalePreference::to_repr(Self) -> @debug.Repr

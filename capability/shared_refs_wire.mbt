@@ -1,11 +1,12 @@
 ///|
+#derive(ToJson, FromJson)
 priv struct PrincipalRefWireV1 {
   contract_id : String
   principal_id : String
   kind : String
   issuer : String
   subject : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_principal_ref_v1(reference : PrincipalRefV1) -> Json {
@@ -37,11 +38,12 @@ pub fn decode_principal_ref_v1(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct ContractRefWireV1 {
   contract_id : String
   referenced_contract_id : String
   referenced_contract_version : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_contract_ref_v1(reference : ContractRefV1) -> Json {
@@ -64,12 +66,13 @@ pub fn decode_contract_ref_v1(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct WorkspaceRefWireV1 {
   contract_id : String
   workspace_id : String
   revision : String
   digest : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_workspace_ref_v1(reference : WorkspaceRefV1) -> Json {
@@ -95,6 +98,7 @@ pub fn decode_workspace_ref_v1(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct CorrelationRefWireV1 {
   contract_id : String
   run_id : String
@@ -102,7 +106,7 @@ priv struct CorrelationRefWireV1 {
   request_id : String?
   attempt_id : String?
   idempotency_key : String?
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_correlation_ref_v1(reference : CorrelationRefV1) -> Json {
@@ -136,10 +140,11 @@ pub fn decode_correlation_ref_v1(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct DigestRefWireV1 {
   contract_id : String
   digest : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_digest_ref_v1(reference : DigestRefV1) -> Json {
@@ -161,12 +166,13 @@ pub fn decode_digest_ref_v1(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct SchemaRefWireV1 {
   contract_id : String
   product_id : String
   schema_id : String
   schema_version : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_schema_ref_v1(reference : SchemaRef) -> Json {
@@ -190,12 +196,13 @@ pub fn decode_schema_ref_v1(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct OperationRefWireV1 {
   contract_id : String
   product_id : String
   tool_id : String
   pack_version : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_operation_ref_v1(reference : OperationRef) -> Json {
@@ -221,6 +228,7 @@ pub fn decode_operation_ref_v1(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct DelegationRefWireV1 {
   contract_id : String
   delegation_id : String
@@ -228,7 +236,7 @@ priv struct DelegationRefWireV1 {
   delegate : Json
   digest : String
   parent_digest : String?
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_delegation_ref_v1(reference : DelegationRefV1) -> Json {
@@ -262,6 +270,7 @@ pub fn decode_delegation_ref_v1(
 }
 
 ///|
+#derive(ToJson, FromJson)
 priv struct AuthorityDecisionRefWireV1 {
   contract_id : String
   decision_id : String
@@ -269,7 +278,7 @@ priv struct AuthorityDecisionRefWireV1 {
   digest : String
   decided_at : String
   expires_at : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 pub fn encode_authority_decision_ref_v1(
