@@ -3,6 +3,23 @@
 Work on main unless the user requests a branch. Keep public interfaces stable
 for a bug fix and preserve unrelated working-tree edits.
 
+## Pack executable permissions — 2026-11-29
+
+- MoonFish's installed .380 `bin/moonfish_cninfo` was644 while its source was755.
+  The current installer source already preserves source modes, but the deployed
+  MoonDesk CLI predated that fix. Rebuild the owning MoonDesk `cmd/main` before
+  installing the next immutable pack; a source fix alone does not update it.
+- Byte hashes do not detect chmod-only damage. New installation receipts carry
+  an additional `artifact_executable_bits` map; verification checks those bits
+  without changing the public v1 receipt types or byte/manifest digest contract.
+  Legacy receipts remain readable. Reinstalling a legacy version compares its
+  execution bits with the supplied source and refuses a mismatch; it never
+  silently rewrites an immutable old version. Publish a new version instead.
+- Focused native package check, interface generation and formatting completed;
+  public `.mbti` unchanged. No automated tests or application deployment were
+  performed for this subtask. Verification adds one metadata stat per artifact;
+  it does not execute any pack binary or read extra artifact contents.
+
 ## Offline caller-contract cleanup 2026-11-07
 
 - User paused paid reruns. No provider calls: existing journals reconstructed

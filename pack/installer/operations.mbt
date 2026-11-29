@@ -52,6 +52,20 @@ pub async fn install_authorized(
     if existing.manifest_sha256 != manifest_sha256 || !verification.ok {
       fail("installed pack version conflicts with source or is corrupt")
     }
+    // Older receipts cover bytes only. Do not reuse a legacy installation that
+    // lost executable bits even though its bytes still match the source.
+    for artifact in existing.artifacts {
+      let source_bits = @fsx.stat(source + "/" + artifact.path).mode() & 0o111
+      let installed_bits = @fsx.stat(destination + "/" + artifact.path).mode() &
+        0o111
+      if source_bits != installed_bits {
+        fail(
+          "installed artifact executable permissions differ from source: " +
+          artifact.path +
+          "; install a new pack version with the updated installer",
+        )
+      }
+    }
     activate_receipt(workspace, existing) |> ignore
     return existing
   }
@@ -67,12 +81,14 @@ pub async fn install_authorized(
     permission=0o644,
   )
   let artifacts : Array[ArtifactReceipt] = []
+  let artifact_executable_bits : Map[String, Int32] = Map([])
   for contract in @pack.artifact_contracts(manifest) {
-    let copied = copy_file(
+    let (copied, executable_bits) = copy_file(
       source + "/" + contract.path,
       staging + "/" + contract.path,
     )
     artifacts.push({ ..copied, path: contract.path, })
+    artifact_executable_bits[contract.path] = executable_bits
   }
   let receipt : InstallationReceipt = {
     contract: "moonsuite.pack-installation.v1",
@@ -84,7 +100,13 @@ pub async fn install_authorized(
     artifacts,
     authorities: plan.authorities,
   }
-  write_json_atomic(staging + "/receipt.json", receipt)
+  // Keep the public v1 receipt and byte digest contract compatible. Additional
+  // installation metadata lets later verification detect chmod-only damage.
+  let receipt_json = receipt.to_json()
+  if receipt_json is Object(fields) {
+    fields["artifact_executable_bits"] = Json(artifact_executable_bits)
+  }
+  write_json_atomic(staging + "/receipt.json", receipt_json)
   ensure_directory(parent_dir(destination))
   @fsx.atomic_rename(staging, destination)
   activate_receipt(workspace, receipt) |> ignore
@@ -140,6 +162,14 @@ pub async fn verify_installed(
   if receipt.pack_id != pack_id || receipt.version != version {
     issues.push("receipt identity mismatch")
   }
+  let execution_metadata = match
+    @json.parse(@fs.read_file(root + "/receipt.json").text()) {
+    { "artifact_executable_bits": value, .. } => value
+    _ => Json::null()
+  }
+  if !(execution_metadata is Null) && !(execution_metadata is Object(_)) {
+    issues.push("artifact executable metadata is invalid")
+  }
   for artifact in receipt.artifacts {
     let path = root + "/" + artifact.path
     if !@fs.exists(path) {
@@ -152,6 +182,22 @@ pub async fn verify_installed(
     }
     if sha256_hex(bytes) != artifact.sha256 {
       issues.push(artifact.path + ": digest mismatch")
+    }
+    if execution_metadata is Object(modes) {
+      match modes.get(artifact.path) {
+        Some(Number(expected, ..)) if expected >= 0.0 &&
+          expected <= 73.0 &&
+          expected.to_int().to_double() == expected &&
+          (expected.to_int() & 0o111) == expected.to_int() =>
+          if (@fsx.stat(path).mode() & 0o111) != expected.to_int() {
+            issues.push(artifact.path + ": executable permission mismatch")
+          }
+        _ =>
+          issues.push(
+            artifact.path +
+            ": executable permission metadata is missing or invalid",
+          )
+      }
     }
   }
   { ok: issues.is_empty(), pack_id, version, issues, }

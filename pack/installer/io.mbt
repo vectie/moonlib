@@ -29,7 +29,10 @@ async fn read_pointer(path : String) -> ActivePackPointer {
 }
 
 ///|
-async fn copy_file(source : String, destination : String) -> ArtifactReceipt {
+async fn copy_file(
+  source : String,
+  destination : String,
+) -> (ArtifactReceipt, Int32) {
   ensure_directory(parent_dir(destination))
   let mode = @fsx.stat(source).mode()
   let bytes = @fs.read_file(source).binary()
@@ -41,7 +44,7 @@ async fn copy_file(source : String, destination : String) -> ArtifactReceipt {
   )
   // Creation is subject to the host umask, so apply the source mode explicitly.
   @fs.chmod(destination, mode)
-  { path: "", sha256: sha256_hex(bytes), size: bytes.length(), }
+  ({ path: "", sha256: sha256_hex(bytes), size: bytes.length(), }, mode & 0o111)
 }
 
 ///|
