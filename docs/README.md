@@ -4,12 +4,12 @@
   defines the common repository, interaction, and cross-product conformance
   contract used by second-iteration product work.
 
-- [Product contract](PRODUCT_CONTRACT.md) — outcome, boundary, capability
+- [Product contract](PRODUCT_CONTRACT.md): outcome, boundary, capability
   status, verification and release gates.
-- [Responsibility and testability](RESPONSIBILITY_AND_TESTABILITY.md) — public
+- [Responsibility and testability](RESPONSIBILITY_AND_TESTABILITY.md): public
   package ownership, promotion rules, and consumer qualification seams.
-- [Root README](../README.md) — packages and integration guidance.
-- Generated `pkg.generated.mbti` files — authoritative public MoonBit APIs.
+- [Root README](../README.md): packages and integration guidance.
+- Generated `pkg.generated.mbti` files: authoritative public MoonBit APIs.
 - [Real-repository Native bug delivery](../../moondesk/docs/MOONCODE_LIVE_NATIVE_REPOSITORY_2026-11-06.md)
   records the MoonCode run, independent acceptance and earlier failed-attempt
   costs; [handoff notes](../HANDOFF.md) cover Native test/deployment pitfalls.
