@@ -141,3 +141,15 @@ for a bug fix and preserve unrelated working-tree edits.
 - .moonsuite contains local run evidence; excluded via .git/info/exclude and
   never committed. The evaluation daemon was stopped. Keep journal facts and
   credential-bearing deployment configuration out of Git.
+
+## MoonBit browser catalogs, 2026-12-13
+
+Run the nested module in `scripts` separately from the root native library.
+The browser runtime and its driver compile from MoonBit with Rabbita bindings.
+Use `String::lexical_compare` when sorting keys or placeholders. The default
+string ordering compares length first, changing diagnostic order.
+The old checker and the new one both reject `research.field_gapLabel` in the
+MoonDesk snapshot and conflicting translations for "Start" in MoonGate.
+A successful asset build alone does not establish that the catalog passes.
+Some deployed copies have product-specific additions, including MoonRobo's
+in-place language switch. Preserve those additions when refreshing assets.

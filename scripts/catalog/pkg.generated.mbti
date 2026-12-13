@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vectie/moonlib-i18n-tools/catalog"
+
+// Values
+pub fn parts(String) -> Array[Part]
+
+pub fn read(String, String, strict~ : Bool) -> Map[String, String] raise
+
+pub fn render(Array[Part], (String) -> String?) -> String
+
+pub fn validate(String, Map[String, String], Map[String, String]) -> Unit raise
+
+// Errors
+
+// Types and methods
+pub(all) enum Part {
+  Text(String)
+  Field(String)
+}
+
+// Type aliases
+
+// Traits

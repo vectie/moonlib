@@ -7,7 +7,7 @@ independent while giving every adapter the same fallback behavior.
 
 Catalog keys are semantic and stable. English text is never used as an id.
 Arguments use named `{placeholders}` and must match in every locale. Validate
-catalogs with `scripts/check-i18n-catalogs.mjs`.
+catalogs from the `scripts` directory with `moon run tool -- check`.
 
 Interface language, assistant response language, and document language are
 separate preferences. Protocol values, routes, enum keys, storage paths, and
@@ -33,9 +33,29 @@ For dynamic strings, call
 The generated adapter also observes later text and accessibility-attribute
 updates so asynchronous UI state cannot revert to English.
 
-Run both checks before publishing generated assets:
+## Build and verify the browser adapter
+
+Run from the MoonLib root. Supply absolute paths for the product catalog,
+artifact and a fresh directory for the optional Chrome smoke test.
 
 ```sh
-node --test scripts/generate-web-i18n.test.mjs
-node scripts/check-i18n-catalogs.mjs <product-locales-dir> [...]
+cd scripts
+moon test --target native
+moon test --target js
+moon run tool -- check "$LOCALES"
+moon build web --target js --release
+moon run tool -- generate "$LOCALES" "$OUTPUT_JS"
+moon run verify-web.mbtx -- "$CHROME" "$FRESH_DIRECTORY"
 ```
+
+The checker accepts multiple directories. It validates semantic keys,
+locale parity, placeholder multiplicity and consistent translations for
+unkeyed English text. The generator accepts existing product keys during
+migration. Always run the checker separately before release.
+
+The browser package builds an immediately invoked function from MoonBit.
+The native tool replaces exactly one data slot with an escaped JSON string.
+It needs the browser build from the same checkout. The product ships only
+the generated asset. The browser-level test builds the package and a
+MoonBit driver, then checks both locales, dynamic updates, numeric templates,
+attribute translation and the exclusions above.

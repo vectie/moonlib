@@ -1,0 +1,72 @@
+----
+import {
+  "moonbitlang/async/process",
+  "moonbitlang/async/fs",
+  "moonbitlang/core/env",
+}
+----
+
+///|
+async fn run(cmd : String, args : Array[String]) -> String {
+  let (code, out, err) = @process.collect_output(cmd, args)
+  guard code == 0 else { fail(cmd + " failed: " + err.text() + out.text()) }
+  out.text()
+}
+
+///|
+async fn main {
+  guard @env.args() is [_, chrome, output] && output.has_prefix("/") else {
+    fail(
+      "Usage: moon run verify-web.mbtx -- <chrome> <fresh-absolute-directory>",
+    )
+  }
+  ignore(run("mkdir", [output]))
+  let en =
+    #|{"greeting":"Hello {name}","start":"Start","items":"{count} items","installed":"{count} installed","unsafe":"</script> \"\\ $&"}
+  let zh =
+    #|{"greeting":"你好，{name}","start":"启动","items":"{count} 项","installed":"已安装 {count} 个","unsafe":"</script> \"\\ $&"}
+  @fs.write_file(output + "/en-US.json", en)
+  @fs.write_file(output + "/zh-Hans.json", zh)
+  ignore(
+    run("moon", ["build", "--target", "js", "--release", "web", "browser_test"]),
+  )
+  ignore(run("moon", ["run", "tool", "--", "check", output]))
+  let runtime = output + "/runtime.js"
+  ignore(run("moon", ["run", "tool", "--", "generate", output, runtime]))
+  guard !@fs.read_file(runtime).text().contains("</script>") else {
+    fail("unescaped script terminator in generated asset")
+  }
+  @fs.write_file(
+    output + "/driver.js",
+    @fs.read_file("_build/js/release/build/browser_test/browser_test.js"),
+  )
+  let page =
+    #|<!doctype html><html><head><meta charset="UTF-8">
+    #|<script src="runtime.js"></script><script src="driver.js"></script></head><body>
+    #|<span id="keyed" data-i18n="greeting" data-i18n-params='{"name":"Lisa"}'></span>
+    #|<p id="numeric">3 installed</p><p id="sentence">MoonClaw is not installed</p>
+    #|<p id="exact">Start</p><pre id="source">Start</pre>
+    #|<input id="field" data-i18n-title="greeting" data-i18n-params='{"name":"Lisa"}'>
+    #|<div data-i18n-scope="content"><b id="content" data-i18n="start">Start</b></div>
+    #|<div data-i18n-scope="technical"><b id="technical">Start</b></div>
+    #|<div translate="no"><i id="ignored">Start</i></div></body></html>
+  @fs.write_file(output + "/index.html", page)
+  for lang in ["zh-Hans", "en-US"] {
+    let dom = run(chrome, [
+      "--headless",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-background-networking",
+      "--disable-extensions",
+      "--user-data-dir=" + output + "/profile",
+      "--virtual-time-budget=1500",
+      "--dump-dom",
+      "file://" + output + "/index.html?locale=" + lang,
+    ])
+    @fs.write_file(output + "/" + lang + ".html", dom)
+    guard dom.contains("id=\"verified-" + lang + "\"") else {
+      fail("Browser check failed. Inspect " + output + "/" + lang + ".html")
+    }
+    println("Verified generated browser runtime for " + lang)
+  }
+}
