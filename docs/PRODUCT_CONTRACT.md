@@ -1,7 +1,7 @@
 # MoonLib product contract
 
 Class: library/functionality
-Maturity: available shared library; release process maturing
+Maturity: available shared library (release process maturing)
 Last reviewed: 2026-07-31
 
 ## Outcome
@@ -39,7 +39,7 @@ Those decisions stay with the consuming product.
 
 Consumers import published MoonBit packages. They must not require MoonLib to
 discover live services or decide policy. Unknown serialized fields are ignored
-where the versioned contract permits evolution; missing required fields fail
+where the versioned contract permits evolution, and missing required fields fail
 validation.
 
 Public concrete types belong to the package users name. Generated

@@ -56,13 +56,13 @@ splits must follow responsibility boundaries and preserve public package APIs.
 Visible products now use the same interaction grammar while retaining their
 identity:
 
-1. the first viewport names the user outcome;
-2. a short icon-led rail shows progress;
-3. one safe next action dominates;
-4. evidence and advanced controls use progressive disclosure;
-5. blockers name the missing fact and a recovery action;
+1. the first viewport names the user outcome
+2. a short icon-led rail shows progress
+3. one safe next action dominates
+4. evidence and advanced controls use progressive disclosure
+5. blockers name the missing fact and a recovery action
 6. consequential controls preserve short text labels, keyboard focus,
-   accessible names, 44-pixel targets, and reduced-motion behavior.
+   accessible names, 44-pixel targets, and reduced-motion behavior
 
 MoonTown is the quality reference for clarity and feedback, not a stylesheet
 or brand copied into every product.
@@ -92,7 +92,7 @@ The graph deliberately requests one unpublished MoonCast intake-and-seed
 operation so that the first real capability projection fails at the honest
 missing seam. MoonFlow also does not yet preserve the per-stage binding metadata
 or auxiliary authority/QC artifacts required by MoonCast. Therefore this
-iteration qualifies the catalog, UX, and expected blocker—not cross-product
+iteration qualifies the catalog, UX, and expected blocker, not cross-product
 execution.
 
 ## Conformance interpretation
@@ -132,13 +132,13 @@ remain the controlling gaps.
 
 The consolidated pass records:
 
-- changed-package MoonBit checks and focused assertions;
-- one structure/whitespace audit across touched repositories;
-- one rendered MoonFind UI-to-UI journey for the lunar-habitat series;
+- changed-package MoonBit checks and focused assertions
+- one structure/whitespace audit across touched repositories
+- one rendered MoonFind UI-to-UI journey for the lunar-habitat series
 - scenario visibility, next-action behavior, explicit limits, refresh
-  recovery, console errors, failed requests, and correlated IDs;
+  recovery, console errors, failed requests, and correlated IDs
 - an independent operation/schema/claim audit for all 38 desired stages,
-  including the deliberate missing intake-and-seed capability.
+  including the deliberate missing intake-and-seed capability
 
 The retained rendered record is
 `moonfind/docs/qualification/LUNAR_HABITAT_DECISION_SERIES_RUN_2026-07-31.md`.

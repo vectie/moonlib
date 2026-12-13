@@ -1,5 +1,7 @@
 # MoonLib - Shared utilities for the Moon suite
 
+[中文文档](README_CN.md)
+
 > **Library · available shared contracts.** Read the
 > [product contract](docs/PRODUCT_CONTRACT.md) for ownership, capability labels,
 > verification and release gates.
@@ -49,7 +51,7 @@ not be required just to construct a suite path.
 
 Keep packages small and boring. A MoonLib package should expose typed helpers
 or data contracts, not background behavior. If a helper needs product-specific
-configuration, pass it in explicitly rather than reading a product config file
+configuration, pass it in explicitly instead of reading a product config file
 from inside MoonLib.
 
 The `@moonsuite` package is the canonical place for:
@@ -68,8 +70,8 @@ The `@pipeline` package similarly owns versioned JSON contract identifiers,
 required fields, quality dimensions, and compatibility rules exchanged between
 products. Consumers must ignore unknown fields and reject missing required
 fields so contracts can evolve without silently accepting incomplete data.
-It also provides a deterministic constitutional-conformance contract and
-validator. Products supply their own boundary registry; MoonLib validates the
+It also includes a deterministic constitutional-conformance contract and
+validator. Products supply their own boundary registry. MoonLib validates the
 shape, authority, operation ownership, contract ownership, criterion owner,
 negative-path evidence, acceptance review, claim ceiling, and workspace-local
 artifact references without becoming the owner of product policy.
@@ -79,7 +81,7 @@ runtime and clients: totally ordered journal records, resumable watch rules, and
 `moonsuite-conversation-control.v1`. The control contract defines approval and
 cancellation vocabulary, required stable identifiers, ordering, and resume
 semantics. It does not decide which tools are risky, execute a control, or
-render UI; those remain product responsibilities.
+render UI. Those remain product responsibilities.
 
 ### Embodied workspace contracts
 
@@ -112,9 +114,9 @@ representation meets their own input requirements.
 The portable rules deliberately reject a styled representation as an
 engineering input and reject a manufacturing candidate that does not descend
 from an engineering representation. A manufacturing candidate remains a
-digital artifact; it is not permission to operate a printer or other physical
+digital artifact. It is not permission to operate a printer or other physical
 device. Likewise, a simulation representation is an input model, not
-simulation evidence; only the simulator's executed result may make that later
+simulation evidence. Only the simulator's executed result may make that later
 claim.
 
 ## Usage

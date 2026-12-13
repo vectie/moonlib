@@ -12,20 +12,20 @@ the shared runtime contracts while the domain implementation stays local.
 
 Every repository declares one primary class in `docs/PRODUCT_CONTRACT.md`:
 
-- **domain pack** — owns domain schemas, policy, workflow tools, evidence, and
-  one or more pack applications;
-- **platform service** — owns a generic runtime capability such as execution,
-  authority, orchestration, or hosting, but no domain policy;
-- **application** — owns a user-facing workspace over existing product
-  contracts and does not invent a second runtime;
-- **library/functionality** — owns reusable code and typed vocabulary and does
-  not require a standalone application merely to appear as a product.
+- **domain pack**: owns domain schemas, policy, workflow tools, evidence, and
+  one or more pack applications.
+- **platform service**: owns a generic runtime capability such as execution,
+  authority, orchestration, or hosting, but no domain policy.
+- **application**: owns a user-facing workspace over existing product
+  contracts and does not invent a second runtime.
+- **library/functionality**: owns reusable code and typed vocabulary and does
+  not require a standalone application to count as a product.
 
 A retired alias is a lifecycle exception, not a fifth product class. Its
 contract names the canonical successor, remains non-callable, and is excluded
 from current manifests, capability catalogs, suite discovery, and UI
 navigation. Likewise, a checkout directory, symlink, worktree, fixture, or
-example does not create a product identity; module metadata and the product
+example does not create a product identity. Module metadata and the product
 contract are authoritative.
 
 Aliases and roles are not separate runtimes. In particular, MoonClaw remains
@@ -44,7 +44,7 @@ The following shape is required when it applies to the product class:
 | `docs/RESPONSIBILITY_AND_TESTABILITY.md` | Required for products with runtime behavior; maps responsibilities to evidence and tests. |
 | `docs/qualification/UI_TO_UI_USE_CASES.md` | Required for a visible application; covers ordinary success, denial, recovery, and cross-product receipt return. |
 | `cmd/<host-or-tool>/` | Thin composition roots only. Business rules belong in cohesive packages. |
-| `<domain>/<feature>/` | Product-owned domain packages grouped by responsibility rather than giant `core`, `impl`, or `util` files. |
+| `<domain>/<feature>/` | Product-owned domain packages grouped by responsibility instead of giant `core`, `impl`, or `util` files. |
 | `internal/<feature>/` | Optional private helpers. Public concrete types must not be owned here. |
 | `pack.json` | Required for an installable pack; versioned tools, schemas, authority, evidence, review, and entrypoints only. |
 | `schemas/` | Required when records cross a process or product boundary. Schemas are versioned and product-owned. |
@@ -61,7 +61,7 @@ entrypoint mapping must be documented.
 
 ## 3. MoonBit module rules
 
-- A directory with `moon.pkg` is a package boundary; filenames are only
+- A directory with `moon.pkg` is a package boundary. Filenames are only
   organizational.
 - Keep public concrete types in the package users name or in an intentional
   public package re-exported by that facade.
@@ -86,9 +86,9 @@ meeting the following interaction contract:
 2. Exactly one dominant next action is visible. Secondary setup, evidence,
    raw records, and diagnostics use progressive disclosure.
 3. A short step rail or progress map shows completed, current, blocked, and
-   next states with icons and text; color is never the only signal.
+   next states with icons and text. Color is never the only signal.
 4. Navigation uses a compact, stable set of semantic icons. Unfamiliar or
-   consequential icons include short labels; every icon-only control has an
+   consequential icons include short labels, and every icon-only control has an
    accessible name and tooltip. Emoji are not structural icons.
 5. Blockers explain the missing fact or authority and expose a concrete safe
    recovery action. A denial without a next step is incomplete UX.
@@ -99,20 +99,20 @@ meeting the following interaction contract:
 8. Motion communicates continuity, never changes layout bounds, and respects
    `prefers-reduced-motion`.
 9. The product preserves the selected object and workflow position across
-   refresh; restart recovery is claimed only after the process restarts over
+   refresh. Restart recovery is claimed only after the process restarts over
    the same durable root.
 
 ## 5. Cross-product contract
 
 A visible handoff is executable only when it binds all of:
 
-- product and versioned operation identity;
-- input and output schema identities;
-- exact artifact references, byte digests, and lineage;
-- least requested authority and any separately granted authority receipt;
-- attempt, idempotency, and reconciliation identity;
-- acceptance criteria and named review authority;
-- return destination and durable receipt status.
+- product and versioned operation identity
+- input and output schema identities
+- exact artifact references, byte digests, and lineage
+- least requested authority and any separately granted authority receipt
+- attempt, idempotency, and reconciliation identity
+- acceptance criteria and named review authority
+- return destination and durable receipt status
 
 Product names, canvas nodes, friendly verbs, and route links are discovery
 affordances, not executable capability truth. MoonFlow advances the graph,

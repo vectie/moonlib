@@ -6,7 +6,7 @@ and UI projections, but must not fork these reference or handover contracts.
 
 ## Shared references
 
-The `capability` package provides opaque, validated references for principals,
+The `capability` package defines opaque, validated references for principals,
 workspaces, correlations, contracts, digests, schemas, operations, delegations,
 authority decisions, and content-addressed evidence. JSON codecs are canonical
 and decoding fails closed.
@@ -27,7 +27,7 @@ validity interval. Digest references use lowercase SHA-256.
 - Signature metadata names `bundle-content-digest` as its signed subject and
   must contain that exact digest. Cryptographic verification remains a host
   responsibility.
-- Budget cost is explicitly `max_cost_micro_usd`; no implicit currency exists.
+- Budget cost is explicitly `max_cost_micro_usd`. No implicit currency exists.
 
 MoonLib records requested authority but never grants it. An importing runtime
 must obtain a fresh receiver-bound authority decision. Publishing MoonLib
