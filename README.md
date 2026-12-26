@@ -1,3 +1,5 @@
+<img align="right" src="assets/moonlib.svg" width="88" height="88" alt="MoonLib" />
+
 # MoonLib - Shared utilities for the Moon suite
 
 [中文文档](README_CN.md)

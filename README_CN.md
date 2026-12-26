@@ -1,3 +1,5 @@
+<img align="right" src="assets/moonlib.svg" width="88" height="88" alt="MoonLib" />
+
 # MoonLib - MoonSuite 共享基础库
 
 [English](README.md)
